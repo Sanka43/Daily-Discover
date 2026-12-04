@@ -2,7 +2,7 @@ import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
 export const CATEGORIES = [
-  'amazing-facts', 'technology-ai', 'lifestyle', 'travel', 'food',
+  'news', 'amazing-facts', 'technology-ai', 'lifestyle', 'travel', 'food',
   'science', 'automotive', 'home-diy', 'psychology', 'entertainment',
 ] as const;
 

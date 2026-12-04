@@ -2,6 +2,7 @@
   'use strict';
 
   const CATEGORIES = [
+    'news',
     'amazing-facts',
     'technology-ai',
     'lifestyle',

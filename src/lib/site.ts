@@ -9,6 +9,7 @@ export const SITE_URL = 'https://dailydiscover.xyz';
 export const PAGE_SIZE = 12;
 
 export const CATEGORY_META: Record<Category, { label: string; description: string; color: string }> = {
+  news: { label: 'News', description: 'Breaking stories, trending headlines and timely updates from around the world.', color: '#C41E3A' },
   'amazing-facts': { label: 'Amazing Facts', description: 'Surprising, verified facts about the world, nature and everyday life.', color: '#B8860B' },
   'technology-ai': { label: 'Technology & AI', description: 'Clear explainers on AI, gadgets and the software shaping daily life.', color: '#1F5FBF' },
   lifestyle: { label: 'Lifestyle', description: 'Ideas for living well: habits, style, wellbeing and culture.', color: '#A23B72' },
