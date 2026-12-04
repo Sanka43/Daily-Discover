@@ -89,6 +89,7 @@
   async function ghFetch(path, options = {}) {
     const url = path.startsWith('http') ? path : `https://api.github.com${path}`;
     const res = await fetch(url, {
+      cache: 'no-store',
       ...options,
       headers: {
         Accept: 'application/vnd.github+json',
@@ -438,21 +439,29 @@
   function populateSelects() {
     const catFilter = $('filter-category');
     const edCat = $('ed-category');
+    const prevCatFilter = catFilter.value;
+    const prevEdCat = edCat.value;
     catFilter.innerHTML = '<option value="">All Categories</option>';
     edCat.innerHTML = '';
     CATEGORIES.forEach((c) => {
       catFilter.insertAdjacentHTML('beforeend', `<option value="${c}">${c}</option>`);
       edCat.insertAdjacentHTML('beforeend', `<option value="${c}">${c}</option>`);
     });
+    if (prevCatFilter && CATEGORIES.includes(prevCatFilter)) catFilter.value = prevCatFilter;
+    if (prevEdCat && CATEGORIES.includes(prevEdCat)) edCat.value = prevEdCat;
 
     const auFilter = $('filter-author');
     const edAu = $('ed-author');
+    const prevAuFilter = auFilter.value;
+    const prevEdAu = edAu.value;
     auFilter.innerHTML = '<option value="">All Authors</option>';
     edAu.innerHTML = '';
     state.authors.forEach((a) => {
       auFilter.insertAdjacentHTML('beforeend', `<option value="${a.slug}">${escapeHtml(a.name)}</option>`);
       edAu.insertAdjacentHTML('beforeend', `<option value="${a.slug}">${escapeHtml(a.name)}</option>`);
     });
+    if (prevAuFilter && state.authors.some((a) => a.slug === prevAuFilter)) auFilter.value = prevAuFilter;
+    if (prevEdAu && state.authors.some((a) => a.slug === prevEdAu)) edAu.value = prevEdAu;
   }
 
   function renderDashboard() {
@@ -613,6 +622,7 @@
 
     const today = new Date().toISOString().slice(0, 10);
     $('editor-mode-badge').textContent = article ? 'Editing' : 'New Article';
+    $('save-btn').classList.toggle('hidden', !article);
     $('ed-title').value = article ? article.title : '';
     $('ed-slug').value = article ? article.slug : '';
     $('ed-description').value = article ? article.description : '';
@@ -662,7 +672,7 @@
       return;
     }
     const found = state.media.find((m) => m.publicUrl === val);
-    img.src = found ? found.rawUrl : val;
+    img.src = found ? `${found.rawUrl}?v=${encodeURIComponent(found.sha || '')}` : val;
     img.classList.remove('hidden');
     empty.classList.add('hidden');
   }
@@ -710,7 +720,7 @@
     $('ed-preview').innerHTML = renderMarkdown(body);
   }
 
-  async function saveArticle(asDraft) {
+  async function saveArticle(asDraft, { stayInEditor = false } = {}) {
     const title = $('ed-title').value.trim();
     const slug = slugify($('ed-slug').value.trim() || title);
     const description = $('ed-description').value.trim();
@@ -738,6 +748,8 @@
     const sources = $('ed-sources').value.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
     const redirectFrom = $('ed-redirects').value.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
 
+    $('ed-draft').checked = asDraft;
+
     const meta = {
       title,
       description,
@@ -759,25 +771,50 @@
     const md = serializeArticle(meta, body);
 
     try {
+      $('save-btn').disabled = true;
       $('save-draft-btn').disabled = true;
       $('publish-btn').disabled = true;
 
       const prev = state.editingArticle;
+      let putRes;
       if (prev && prev.path === newPath) {
-        await ghPutFile(newPath, md, `Update article: ${title}`, prev.sha);
+        putRes = await ghPutFile(newPath, md, `Update article: ${title}`, prev.sha);
       } else {
-        await ghPutFile(newPath, md, `${prev ? 'Move' : 'Create'} article: ${title}`);
+        putRes = await ghPutFile(newPath, md, `${prev ? 'Move' : 'Create'} article: ${title}`);
         if (prev && prev.path !== newPath) {
           await ghDeleteFile(prev.path, prev.sha, `Remove old path after move: ${prev.path}`);
         }
       }
 
-      showToast(asDraft ? 'Saved as Draft!' : 'Published! GitHub Actions is deploying...', 'success');
+      const newSha = putRes?.content?.sha || prev?.sha || null;
+      const updatedArticle = {
+        path: newPath,
+        sha: newSha,
+        slug,
+        ...meta,
+        body: body.trim(),
+      };
+      state.editingArticle = updatedArticle;
+
+      showToast(
+        asDraft
+          ? 'Saved as Draft!'
+          : stayInEditor
+            ? 'Changes saved! GitHub Actions is deploying...'
+            : 'Published! GitHub Actions is deploying...',
+        'success'
+      );
       await syncAll();
-      switchView('articles');
+      if (stayInEditor) {
+        state.editingArticle = state.articles.find((a) => a.path === newPath) || updatedArticle;
+        $('save-btn').classList.remove('hidden');
+      } else {
+        switchView('articles');
+      }
     } catch (err) {
       showToast(err.message, 'error');
     } finally {
+      $('save-btn').disabled = false;
       $('save-draft-btn').disabled = false;
       $('publish-btn').disabled = false;
     }
@@ -789,7 +826,7 @@
     const items = state.media.filter((m) => !q || m.name.toLowerCase().includes(q));
     $('media-grid').innerHTML = items.map((m) => `
       <div class="media-card">
-        <img src="${m.rawUrl}" alt="${escapeHtml(m.name)}" loading="lazy" />
+        <img src="${m.rawUrl}?v=${encodeURIComponent(m.sha || '')}" alt="${escapeHtml(m.name)}" loading="lazy" />
         <div class="media-info">
           <div class="media-name">${escapeHtml(m.publicUrl)}</div>
           <div class="media-actions">
@@ -811,7 +848,7 @@
     state.mediaPickMode = mode;
     $('modal-media-grid').innerHTML = state.media.map((m) => `
       <div class="media-card">
-        <img src="${m.rawUrl}" alt="${escapeHtml(m.name)}" loading="lazy" />
+        <img src="${m.rawUrl}?v=${encodeURIComponent(m.sha || '')}" alt="${escapeHtml(m.name)}" loading="lazy" />
         <div class="media-info">
           <div class="media-name">${escapeHtml(m.name)}</div>
           <button class="btn btn-primary btn-sm" data-pick="${escapeHtml(m.publicUrl)}">Select</button>
@@ -847,17 +884,34 @@
       const buf = await blob.arrayBuffer();
       const b64 = arrayBufferToBase64(buf);
       const existing = state.media.find((m) => m.path === repoPath);
-      await ghPutFile(repoPath, b64, `Upload optimized image: ${filename}`, existing?.sha || null, true);
+      const putRes = await ghPutFile(repoPath, b64, `Upload optimized image: ${filename}`, existing?.sha || null, true);
 
       const publicUrl = `/images/articles/${filename}`;
+      const newMediaItem = {
+        path: repoPath,
+        sha: putRes?.content?.sha || String(Date.now()),
+        name: filename,
+        publicUrl,
+        rawUrl: `https://raw.githubusercontent.com/${state.repo}/${state.branch}/${repoPath}`,
+      };
+      const idx = state.media.findIndex((m) => m.path === repoPath);
+      if (idx >= 0) {
+        state.media[idx] = newMediaItem;
+      } else {
+        state.media.unshift(newMediaItem);
+      }
+      renderMediaGrid();
+
       if (setAsHero) {
         $('ed-hero-image').value = publicUrl;
         updateHeroPreview();
       }
       showToast(`Uploaded ${filename} (${Math.round(blob.size / 1024)} KB)`, 'success');
-      await syncAll();
     } catch (err) {
       showToast(err.message, 'error');
+    } finally {
+      $('hero-file-input').value = '';
+      $('media-upload-input').value = '';
     }
   }
 
@@ -1048,6 +1102,7 @@
 
     $('add-faq-btn').addEventListener('click', () => addFaqRow());
     $('save-draft-btn').addEventListener('click', () => saveArticle(true));
+    $('save-btn').addEventListener('click', () => saveArticle(Boolean($('ed-draft').checked), { stayInEditor: true }));
     $('publish-btn').addEventListener('click', () => saveArticle(false));
 
     $('browse-hero-btn').addEventListener('click', () => openMediaPicker('hero'));
