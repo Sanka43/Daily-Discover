@@ -30,7 +30,7 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./dist/
-          server-dir: ${{ vars.FTP_SERVER_DIR || '/dailydiscover.xyz/' }}
+          server-dir: ${{ vars.FTP_SERVER_DIR || '/' }}
           exclude: |
             **/.git*
             **/.git*/**
