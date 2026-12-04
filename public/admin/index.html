@@ -1,52 +1,54 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Daily Discover — Editorial Admin</title>
+  <title>Daily Discover — Editorial Studio</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/admin/styles.css" />
 </head>
 <body>
   <!-- Auth Gate -->
   <div id="auth-screen" class="auth-screen">
+    <div class="auth-bg-glow"></div>
     <div class="auth-card">
       <div class="auth-brand">
-        <span class="brand-dot"></span>
+        <div class="brand-logo">DD</div>
         <div>
-          <h1>Daily Discover Admin</h1>
+          <h1>Daily Discover Studio</h1>
           <p>Git-backed Editorial CMS for dailydiscover.xyz</p>
         </div>
       </div>
 
       <form id="auth-form" class="auth-form">
-        <div class="field">
-          <label for="auth-repo">GitHub Repository</label>
-          <input id="auth-repo" type="text" value="Sanka43/Daily-Discover" required />
+        <div class="field-row" style="margin-bottom:0;">
+          <div class="field flex-2">
+            <label for="auth-repo">GitHub Repository</label>
+            <input id="auth-repo" type="text" value="Sanka43/Daily-Discover" required />
+          </div>
+          <div class="field flex-1" style="min-width:100px;">
+            <label for="auth-branch">Branch</label>
+            <input id="auth-branch" type="text" value="main" required />
+          </div>
         </div>
 
         <div class="field">
-          <label for="auth-branch">Branch</label>
-          <input id="auth-branch" type="text" value="main" required />
-        </div>
-
-        <div class="field">
-          <label for="auth-token">GitHub Personal Access Token (Fine-grained PAT)</label>
-          <input id="auth-token" type="password" placeholder="github_pat_... or ghp_..." required autocomplete="off" />
+          <label for="auth-token">GitHub Personal Access Token</label>
+          <input id="auth-token" type="password" placeholder="github_pat_..." required autocomplete="off" />
           <small class="hint">
-            Needs <strong>Contents: Read &amp; write</strong> and <strong>Actions: Read</strong> on your repo.
+            Fine-grained PAT with <strong>Contents: Read &amp; write</strong> and <strong>Actions: Read-only</strong>.
           </small>
         </div>
 
         <label class="checkbox-row">
           <input id="auth-remember" type="checkbox" checked />
-          <span>Remember token in this browser (localStorage)</span>
+          <span>Keep me signed in on this browser</span>
         </label>
 
         <div id="auth-error" class="alert alert-error hidden"></div>
 
-        <button id="auth-submit" type="submit" class="btn btn-primary btn-full">
+        <button id="auth-submit" type="submit" class="btn btn-primary btn-full btn-lg">
           Connect to GitHub
         </button>
       </form>
@@ -57,29 +59,44 @@
   <div id="app-shell" class="app-shell hidden">
     <aside class="sidebar">
       <div class="sidebar-header">
-        <span class="brand-dot"></span>
+        <div class="brand-logo sm">DD</div>
         <div>
           <div class="brand-title">Daily Discover</div>
-          <div class="brand-sub">Editorial Admin</div>
+          <div class="brand-sub">Editorial Studio</div>
         </div>
       </div>
 
       <nav class="sidebar-nav">
         <button class="nav-item active" data-view="dashboard">
-          <span>Dashboard</span>
+          <span class="nav-label">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+            Dashboard
+          </span>
         </button>
         <button class="nav-item" data-view="articles">
-          <span>Articles</span>
+          <span class="nav-label">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            Articles
+          </span>
           <span id="nav-article-count" class="badge">0</span>
         </button>
-        <button class="nav-item" data-view="editor" id="nav-new-article">
-          <span>+ New Article</span>
+        <button class="nav-item nav-accent" data-view="editor" id="nav-new-article">
+          <span class="nav-label">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            New Article
+          </span>
         </button>
         <button class="nav-item" data-view="media">
-          <span>Media Library</span>
+          <span class="nav-label">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            Media Library
+          </span>
         </button>
         <button class="nav-item" data-view="authors">
-          <span>Authors</span>
+          <span class="nav-label">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Authors
+          </span>
         </button>
       </nav>
 
@@ -106,37 +123,55 @@
             <span class="status-dot"></span>
             <span id="deploy-text">Checking deploy...</span>
           </div>
+          <button id="theme-toggle-btn" class="btn btn-secondary btn-sm" title="Toggle Dark/Light Theme">
+            ◐ Theme
+          </button>
           <button id="refresh-all-btn" class="btn btn-secondary btn-sm" title="Sync latest from GitHub">
-            Sync GitHub
+            ↻ Sync
           </button>
           <a href="https://dailydiscover.xyz" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">
-            View Site ↗
+            Live Site ↗
           </a>
         </div>
       </header>
 
       <main class="content">
-        <!-- Toast / Status banner -->
         <div id="toast" class="toast hidden"></div>
 
         <!-- VIEW: DASHBOARD -->
         <section id="view-dashboard" class="view">
           <div class="kpi-grid">
             <div class="kpi-card">
-              <div class="kpi-label">Total Articles</div>
+              <div class="kpi-head">
+                <span class="kpi-label">Total Articles</span>
+                <span class="kpi-icon">📄</span>
+              </div>
               <div id="kpi-total" class="kpi-value">0</div>
+              <div class="kpi-sub">Across 10 niches</div>
             </div>
             <div class="kpi-card">
-              <div class="kpi-label">Published</div>
+              <div class="kpi-head">
+                <span class="kpi-label">Published</span>
+                <span class="kpi-icon">✅</span>
+              </div>
               <div id="kpi-published" class="kpi-value text-green">0</div>
+              <div class="kpi-sub">Live on dailydiscover.xyz</div>
             </div>
             <div class="kpi-card">
-              <div class="kpi-label">Drafts</div>
+              <div class="kpi-head">
+                <span class="kpi-label">Drafts</span>
+                <span class="kpi-icon">📝</span>
+              </div>
               <div id="kpi-drafts" class="kpi-value text-amber">0</div>
+              <div class="kpi-sub">Hidden from public</div>
             </div>
             <div class="kpi-card">
-              <div class="kpi-label">Featured</div>
-              <div id="kpi-featured" class="kpi-value text-indigo">0</div>
+              <div class="kpi-head">
+                <span class="kpi-label">Featured</span>
+                <span class="kpi-icon">⭐</span>
+              </div>
+              <div id="kpi-featured" class="kpi-value text-accent">0</div>
+              <div class="kpi-sub">Homepage &amp; highlights</div>
             </div>
           </div>
 
@@ -201,7 +236,7 @@
           <div class="editor-topbar">
             <div class="editor-topbar-left">
               <button id="editor-back-btn" class="btn btn-ghost btn-sm">← Back</button>
-              <span id="editor-mode-badge" class="badge">New Article</span>
+              <span id="editor-mode-badge" class="badge badge-indigo">New Article</span>
               <span id="editor-stats" class="muted-text">0 words · 1 min read</span>
             </div>
             <div class="editor-topbar-actions">
@@ -211,7 +246,6 @@
           </div>
 
           <div class="editor-layout">
-            <!-- Left: Metadata + Markdown -->
             <div class="editor-main">
               <div class="card form-card">
                 <div class="field-row">
@@ -272,7 +306,7 @@
                   </div>
                 </div>
 
-                <div class="field-row">
+                <div class="field-row" style="margin-bottom:0;">
                   <div class="field flex-2">
                     <label for="ed-hero-image">Hero Image Path *</label>
                     <div class="input-group">
@@ -289,7 +323,6 @@
                 </div>
               </div>
 
-              <!-- Markdown Body + Preview Split -->
               <div class="card markdown-card">
                 <div class="md-toolbar" id="md-toolbar">
                   <button type="button" data-md="h2" title="Heading 2">H2</button>
@@ -313,7 +346,6 @@
                 </div>
               </div>
 
-              <!-- Advanced SEO: FAQ, Sources, Redirects -->
               <details class="card advanced-card">
                 <summary>Advanced SEO: FAQ Schema, Sources &amp; Redirects</summary>
                 <div class="advanced-body">
@@ -346,7 +378,7 @@
           <div class="toolbar">
             <input id="media-search" type="search" class="input" placeholder="Search images..." />
             <label class="btn btn-primary upload-label">
-              Upload &amp; Optimize (1200×675 JPEG)
+              + Upload &amp; Optimize (1200×675 JPEG)
               <input id="media-upload-input" type="file" accept="image/*" class="hidden" />
             </label>
           </div>

@@ -958,6 +958,12 @@
     });
 
     $('refresh-all-btn').addEventListener('click', syncAll);
+    $('theme-toggle-btn').addEventListener('click', () => {
+      const root = document.documentElement;
+      const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('dd_admin_theme', next);
+    });
     $('dash-new-btn').addEventListener('click', () => openEditor(null));
     $('articles-new-btn').addEventListener('click', () => openEditor(null));
     $('editor-back-btn').addEventListener('click', () => switchView('articles'));
@@ -1028,6 +1034,10 @@
   }
 
   async function init() {
+    const savedTheme = localStorage.getItem('dd_admin_theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
     bindEvents();
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
