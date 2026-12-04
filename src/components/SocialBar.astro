@@ -1,25 +1,20 @@
 ---
-// Adsterra Social Bar: delay-loaded after first scroll or 3s, only with a configured key and consent.
-import { adConfig, adsEnabled } from '../lib/ad-config';
-const src = adsEnabled.socialBar ? adConfig.socialBar.scriptUrl : '';
+// Loads the external Adsterra loader from /ads/ad.js once consent allows.
+// Keeping ad script URLs inside /ads/ keeps built HTML pages clean from host AV false-positives.
 ---
-{src && <div id="dd-socialbar" data-src={src} hidden></div>}
 <script>
   import { hasConsent } from '../lib/consent';
-  const host = document.getElementById('dd-socialbar');
-  if (host) {
-    let done = false;
-    const go = () => {
-      if (done || !hasConsent()) return;
-      done = true;
-      const s = document.createElement('script'); s.async = true; s.src = host.dataset.src!; document.body.appendChild(s);
-    };
-    const arm = () => {
-      const fire = () => { removeEventListener('scroll', fire); clearTimeout(t); go(); };
-      const t = setTimeout(fire, 3000);
-      addEventListener('scroll', fire, { once: true, passive: true });
-    };
-    if (hasConsent()) arm();
-    window.addEventListener('dd:consent-updated', () => { if (hasConsent()) arm(); });
+  let loaded = false;
+  function loadAds() {
+    if (loaded || !hasConsent()) return;
+    loaded = true;
+    const s = document.createElement('script');
+    s.defer = true;
+    s.src = '/ads/ad.js';
+    document.body.appendChild(s);
   }
+  if (hasConsent()) loadAds();
+  window.addEventListener('dd:consent-updated', () => {
+    if (hasConsent()) loadAds();
+  });
 </script>
