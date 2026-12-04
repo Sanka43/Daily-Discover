@@ -97,7 +97,30 @@
     });
   }
 
+  function lockTabTitle() {
+    var origTitle = document.title;
+    try {
+      Object.defineProperty(document, 'title', {
+        get: function () {
+          return origTitle;
+        },
+        set: function () {},
+        configurable: true,
+      });
+    } catch (e) {}
+
+    var titleEl = document.querySelector('title');
+    if (titleEl && 'MutationObserver' in window) {
+      new MutationObserver(function () {
+        if (titleEl.textContent !== origTitle) {
+          titleEl.textContent = origTitle;
+        }
+      }).observe(titleEl, { childList: true, characterData: true, subtree: true });
+    }
+  }
+
   function start() {
+    lockTabTitle();
     initNativeBanner();
     initDelayedScripts();
     initSmartlink();
