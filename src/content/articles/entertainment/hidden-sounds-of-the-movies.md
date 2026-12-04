@@ -6,7 +6,7 @@ tags: ["movies", "sound design", "Star Wars", "Foley", "film history"]
 author: "spark-ellis"
 publishDate: 2026-12-04
 heroImage: "/images/articles/hidden-sounds-of-the-movies.jpg"
-heroAlt: "A Foley artist in a recording studio crushing a bag of cornstarch while watching a film on a screen"
+heroAlt: "A film sound designer working at an audio mixing console in a recording studio with a cinema projection screen and a recording booth"
 featured: false
 draft: false
 sources:
