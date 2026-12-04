@@ -8,7 +8,6 @@
       scriptUrl: 'https://bauval.org/21/8cedabc4cafb1807aa90fd92e1b73b5b',
       containerId: 'container-8cedabc4cafb1807aa90fd92e1b73b5b',
     },
-    popunder: 'https://abscloud.org/1/716e8bfe29ab26a6acd439879278f12a',
     socialBar: 'https://bauval.org/14/69cbd8222ba126549563fe9fba81e606',
   };
 
@@ -56,7 +55,7 @@
     io.observe(slot);
   }
 
-  // 2. Social Bar & Popunder (delay-loaded after first scroll or 3s)
+  // 2. Social Bar (delay-loaded after first scroll or 3s)
   function initDelayedScripts() {
     var fired = false;
     var fire = function () {
@@ -65,7 +64,6 @@
       window.removeEventListener('scroll', fire);
       clearTimeout(timer);
       if (ADSTERRA.socialBar) injectScript(ADSTERRA.socialBar);
-      if (ADSTERRA.popunder) injectScript(ADSTERRA.popunder);
     };
     var timer = setTimeout(fire, 3000);
     window.addEventListener('scroll', fire, { once: true, passive: true });
