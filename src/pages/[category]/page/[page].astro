@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ArticleCard from '../../../components/ArticleCard.astro';
+import AdSlot from '../../../components/AdSlot.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import Pagination from '../../../components/Pagination.astro';
+import { CATEGORIES } from '../../../content.config';
+import { getArticles, CATEGORY_META, PAGE_SIZE, type Category } from '../../../lib/site';
+export async function getStaticPaths() {
+  const all = await getArticles();
+  return CATEGORIES.flatMap((category) => {
+    const items = all.filter((a) => a.data.category === category);
+    const featured = items.find((a) => a.data.featured) ?? items[0];
+    const list = items.filter((a) => a !== featured);
+    // Page 1 shows PAGE_SIZE-1 items (the featured story fills the first slot).
+    const rest = list.slice(PAGE_SIZE - 1);
+    const total = 1 + Math.ceil(rest.length / PAGE_SIZE);
+    return Array.from({ length: total - 1 }, (_, i) => ({
+      params: { category, page: String(i + 2) },
+      props: { items: rest.slice(i * PAGE_SIZE, (i + 1) * PAGE_SIZE), total },
+    }));
+  });
+}
+const { items, total } = Astro.props;
+const category = Astro.params.category as Category;
+const page = Number(Astro.params.page);
+const meta = CATEGORY_META[category];
+---
+<BaseLayout title={`${meta.label} – Page ${page}`} description={meta.description}>
+  <div class="container" style={`--cat:${meta.color}`}>
+    <div class="page-head"><Breadcrumb items={[{ name: 'Home', href: '/' }, { name: meta.label, href: `/${category}/` }, { name: `Page ${page}` }]} /><h1>{meta.label}</h1></div>
+    <div class="layout with-aside">
+      <div>
+        <div class="grid">{items.map((a) => <ArticleCard article={a} />)}</div>
+        <Pagination current={page} total={total} base={`/${category}/`} />
+      </div>
+      <aside class="aside" aria-label="Sidebar"><div class="aside-sticky"><AdSlot type="300x250" id="cat-sidebar-1" /></div></aside>
+    </div>
+  </div>
+</BaseLayout>

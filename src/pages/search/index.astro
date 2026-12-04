@@ -1,0 +1,21 @@
+﻿---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Search" description="Search Daily Discover articles." noindex>
+  <div class="container">
+    <div class="page-head"><h1>Search</h1></div>
+    <div class="layout"><div id="search" class="prose" style="max-width:var(--reading)"><noscript>Search needs JavaScript enabled.</noscript></div></div>
+  </div>
+  <link slot="head" rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', function () {
+      if (!window.PagefindUI) { document.getElementById('search').insertAdjacentHTML('beforeend', '<p>Search index is built on deploy.</p>'); return; }
+      new PagefindUI({ element: '#search', showSubResults: false, showImages: true, resetStyles: false, debounceTimeoutMs: 300 });
+      var q = new URLSearchParams(location.search).get('q'); if (q) document.querySelector('#search input').value = q;
+    });
+  </script>
+</BaseLayout>
+<style is:global>
+#search{--pagefind-ui-primary:var(--accent);--pagefind-ui-text:var(--ink);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-font:var(--font-ui)}
+</style>

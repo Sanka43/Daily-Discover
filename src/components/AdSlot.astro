@@ -1,0 +1,56 @@
+---
+// Reserved ad container. Heights are the largest creative that can serve, so filling never shifts layout.
+// Loads the Adsterra script lazily (IntersectionObserver, 300px margin) only when a zone is
+// configured and consent allows. Without keys it stays a clean placeholder.
+import { adConfig, adsEnabled } from '../lib/ad-config';
+interface Props { type?: 'native' | '300x250'; id?: string; class?: string }
+const { type = 'native', id, class: cls = '' } = Astro.props;
+const enabled = type === 'native' ? adsEnabled.native : adsEnabled.banner300x250;
+const cfg = type === 'native'
+  ? { script: adConfig.native.scriptUrl, container: adConfig.native.containerId }
+  : { key: adConfig.banner300x250.key, host: adConfig.banner300x250.host };
+---
+<aside class:list={['ad-slot', `ad-${type}`, cls]} data-ad-type={type} data-ad-id={id} data-ad-live={enabled ? '1' : undefined} data-ad-cfg={enabled ? JSON.stringify(cfg) : undefined} aria-label="Advertisement">
+  <span class="ad-label">Advertisement</span>
+  <div class="ad-box"></div>
+</aside>
+<style is:global>
+.ad-slot{contain:layout;margin:var(--s4) auto;max-width:100%;font-family:var(--font-ui)}
+.ad-label{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center;margin-bottom:4px}
+.ad-box{background:var(--ad-bg);border-radius:var(--radius);overflow:hidden}
+.ad-native .ad-box{min-height:280px;width:100%}
+.ad-300x250 .ad-box{min-height:250px;width:300px;max-width:100%;margin-inline:auto}
+</style>
+<script>
+  import { hasConsent } from '../lib/consent';
+  const loaded = new WeakSet<Element>();
+  function load(el: HTMLElement) {
+    if (loaded.has(el)) return;
+    const box = el.querySelector('.ad-box');
+    if (!box) return;
+    let cfg: any; try { cfg = JSON.parse(el.dataset.adCfg || ''); } catch { return; }
+    loaded.add(el);
+    if (el.dataset.adType === 'native') {
+      const c = document.createElement('div'); c.id = cfg.container; box.appendChild(c);
+      const s = document.createElement('script'); s.async = true; s.setAttribute('data-cfasync', 'false'); s.src = cfg.script; box.appendChild(s);
+    } else {
+      const o = document.createElement('script');
+      o.textContent = `atOptions={'key':'${cfg.key}','format':'iframe','height':250,'width':300,'params':{}};`;
+      box.appendChild(o);
+      const s = document.createElement('script'); s.async = true; s.src = `https://${cfg.host}/${cfg.key}/invoke.js`; box.appendChild(s);
+    }
+  }
+  function init() {
+    if (!hasConsent()) return;
+    const els = document.querySelectorAll<HTMLElement>('.ad-slot[data-ad-live]');
+    if (!els.length) return;
+    const start = () => {
+      if (!('IntersectionObserver' in window)) { els.forEach(load); return; }
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); load(e.target as HTMLElement); } }), { rootMargin: '300px' });
+      els.forEach((el) => io.observe(el));
+    };
+    'requestIdleCallback' in window ? (window as any).requestIdleCallback(start, { timeout: 2000 }) : setTimeout(start, 200);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  window.addEventListener('dd:consent-updated', () => { if (hasConsent()) init(); });
+</script>

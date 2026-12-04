@@ -1,0 +1,16 @@
+﻿---
+const links = [['About','/about/'],['Contact','/contact/'],['Editorial Policy','/editorial-policy/'],['Privacy Policy','/privacy-policy/'],['Terms','/terms/']];
+---
+<footer class="site-footer">
+  <div class="container">
+    <p class="brand">Daily<span>Discover</span></p>
+    <nav aria-label="Footer"><ul>{links.map(([n, h]) => <li><a href={h}>{n}</a></li>)}</ul></nav>
+    <p class="meta">© {new Date().getFullYear()} Daily Discover. All rights reserved.</p>
+  </div>
+</footer>
+<style>
+.site-footer{margin-top:var(--s6);border-top:1px solid var(--line);padding-block:var(--s4);font-family:var(--font-ui)}
+.brand{font:800 1.25rem var(--font-display);margin:0 0 var(--s2)}.brand span{color:var(--accent)}
+ul{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);list-style:none;margin:0 0 var(--s2);padding:0;font-size:var(--fs-sm)}
+a{display:inline-block;min-height:44px;line-height:44px}
+</style>

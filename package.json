@@ -1,0 +1,20 @@
+{
+  "name": "dailydiscover",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && pagefind --site dist",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/sitemap": "^3.7.7",
+    "@pagefind/windows-x64": "^1.6.0",
+    "astro": "^5.18.2",
+    "pagefind": "^1.6.0",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,46 @@
+﻿---
+import { CATEGORIES } from '../content.config';
+import { CATEGORY_META } from '../lib/site';
+const path = Astro.url.pathname;
+---
+<header class="site-header">
+  <div class="container bar">
+    <a href="/" class="logo" aria-label="Daily Discover home">Daily<span>Discover</span></a>
+    <nav class="cats" aria-label="Categories">
+      <ul>{CATEGORIES.map((c) => (
+        <li><a href={`/${c}/`} aria-current={path.startsWith(`/${c}/`) ? 'page' : undefined}>{CATEGORY_META[c].label}</a></li>
+      ))}</ul>
+    </nav>
+    <div class="tools">
+      <a href="/search/" class="icon-btn" aria-label="Search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </a>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<script>
+  document.getElementById('theme-toggle')?.addEventListener('click', () => {
+    const root = document.documentElement;
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    const next = dark ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch {}
+  });
+</script>
+<style>
+.site-header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-family:var(--font-ui)}
+.bar{display:flex;align-items:center;gap:var(--s2);height:var(--header-h)}
+.logo{font:800 1.25rem/1 var(--font-display);text-decoration:none;letter-spacing:-.02em;flex:none}
+.logo span{color:var(--accent)}
+.cats{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats ul{display:flex;gap:var(--s1);list-style:none;margin:0;padding:0;white-space:nowrap}
+.cats a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font-size:var(--fs-sm);font-weight:500;text-decoration:none;color:var(--ink-2)}
+.cats a:hover,.cats a[aria-current]{color:var(--accent)}
+.tools{display:flex;flex:none}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;background:none;border:0;color:var(--ink);cursor:pointer;border-radius:50%}
+.icon-btn:hover{background:var(--line)}
+</style>

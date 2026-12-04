@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /search/
+Disallow: /admin/
+Disallow: /api/
+Allow: /
+
+Sitemap: https://dailydiscover.xyz/sitemap-index.xml
+Sitemap: https://dailydiscover.xyz/news-sitemap.xml

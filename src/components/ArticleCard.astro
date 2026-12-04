@@ -1,0 +1,35 @@
+﻿---
+import { CATEGORY_META, urlOf, fmtDate, readingTime, type Article } from '../lib/site';
+interface Props { article: Article; variant?: 'hero' | 'standard' | 'compact' | 'list'; eager?: boolean }
+const { article, variant = 'standard', eager = false } = Astro.props;
+const d = article.data; const cat = CATEGORY_META[d.category];
+const href = urlOf(article);
+---
+<article class={`card card-${variant}`} style={`--cat:${cat.color}`}>
+  {variant !== 'compact' && (
+    <a href={href} class="card-img" tabindex="-1" aria-hidden="true">
+      <img src={d.heroImage} alt="" width="1200" height="675" loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined} />
+    </a>
+  )}
+  <div class="card-body">
+    <a class="kicker" href={`/${d.category}/`}>{cat.label}</a>
+    <h3 class="card-title"><a href={href}>{d.title}</a></h3>
+    {(variant === 'hero' || variant === 'list') && <p class="card-desc">{d.description}</p>}
+    <p class="meta"><time datetime={d.publishDate.toISOString()}>{fmtDate(d.publishDate)}</time> · {readingTime(article)} min read</p>
+  </div>
+</article>
+<style>
+.card{display:flex;flex-direction:column;gap:var(--s2)}
+.card-img img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius);background:var(--line)}
+.card-body{display:flex;flex-direction:column;gap:6px}
+.card-title{margin:0;font-size:var(--fs-lg)}
+.card-title a{text-decoration:none}
+.card-title a:hover{color:var(--accent);text-decoration:underline}
+.card-desc{margin:0;color:var(--ink-2);font-size:var(--fs-sm);font-family:var(--font-ui)}
+.meta{margin:0}
+.card-hero .card-title{font-size:var(--fs-2xl)}
+.card-compact .card-title{font-size:var(--fs-base)}
+.card-list{display:grid;grid-template-columns:120px 1fr;gap:var(--s2);align-items:start}
+@media(min-width:640px){.card-list{grid-template-columns:240px 1fr}}
+.card-list .card-title{font-size:var(--fs-lg)}
+</style>

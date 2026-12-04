@@ -1,0 +1,17 @@
+﻿---
+interface Props { name: string; role: string; bio: string; avatar: string; social?: Record<string, string> }
+const { name, role, bio, avatar, social = {} } = Astro.props;
+---
+<section class="author" aria-label="About the author">
+  <img src={avatar} alt="" width="72" height="72" loading="lazy" decoding="async" />
+  <div>
+    <p class="n">{name}</p><p class="r">{role}</p><p class="b">{bio}</p>
+    {Object.keys(social).length > 0 && <p class="s">{Object.entries(social).map(([k, v]) => <a href={v} rel="noopener nofollow" target="_blank">{k}</a>)}</p>}
+  </div>
+</section>
+<style>
+.author{display:flex;gap:var(--s2);padding:var(--s3);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin-block:var(--s5);font-family:var(--font-ui)}
+.author img{width:72px;height:72px;border-radius:50%;flex:none;object-fit:cover}
+p{margin:0}.n{font-weight:700}.r{color:var(--muted);font-size:var(--fs-xs)}.b{font-size:var(--fs-sm);margin-top:6px}
+.s{display:flex;gap:var(--s2);margin-top:8px;font-size:var(--fs-xs);text-transform:capitalize}
+</style>

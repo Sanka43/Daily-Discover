@@ -1,0 +1,12 @@
+﻿---
+import ArticleCard from './ArticleCard.astro';
+import type { Article } from '../lib/site';
+interface Props { articles: Article[]; title?: string }
+const { articles, title = 'Related reads' } = Astro.props;
+---
+{articles.length > 0 && (
+  <section aria-labelledby="related-h" class="related">
+    <h2 id="related-h" class="section-title">{title}</h2>
+    <div class="grid">{articles.map((a) => <ArticleCard article={a} variant="standard" />)}</div>
+  </section>
+)}

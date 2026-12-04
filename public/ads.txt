@@ -1,0 +1,5 @@
+# ads.txt for dailydiscover.xyz
+# Paste the Adsterra publisher lines below (Adsterra dashboard > Websites > ads.txt).
+# Format: <ad system domain>, <publisher account ID>, DIRECT|RESELLER, <certification authority ID>
+# Example (replace with your real line, do not guess the ID):
+# adsterra.com, 0000000, DIRECT, <cert-id-from-dashboard>

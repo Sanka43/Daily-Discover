@@ -1,0 +1,66 @@
+﻿---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { getArticles, CATEGORY_META, SITE_NAME, SITE_URL } from '../lib/site';
+import { CATEGORIES } from '../content.config';
+const all = await getArticles();
+const lead = all.find((a) => a.data.featured) ?? all[0];
+const rest = all.filter((a) => a !== lead);
+const secondary = rest.slice(0, 3);
+const latest = rest.slice(3, 15);
+const strips = CATEGORIES.map((c) => ({ c, items: all.filter((a) => a.data.category === c).slice(0, 4) })).filter((s) => s.items.length);
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: SITE_URL, potentialAction: { '@type': 'SearchAction', target: `${SITE_URL}/search/?q={search_term_string}`, 'query-input': 'required name=search_term_string' } },
+  { '@context': 'https://schema.org', '@type': 'Organization', name: SITE_NAME, url: SITE_URL, logo: `${SITE_URL}/favicon.svg` },
+];
+---
+<BaseLayout title={SITE_NAME} jsonLd={jsonLd}>
+  <div class="container layout with-aside">
+    <div>
+      {lead && (
+        <section class="hero" aria-label="Top stories">
+          <ArticleCard article={lead} variant="hero" eager />
+          <div class="secondary">{secondary.map((a) => <ArticleCard article={a} variant="standard" />)}</div>
+        </section>
+      )}
+      {latest.length > 0 && (
+        <section aria-labelledby="latest-h">
+          <h2 id="latest-h" class="section-title">Latest</h2>
+          <div class="feed">
+            {latest.map((a, i) => (<>
+              <ArticleCard article={a} variant="list" />
+              {i === 3 && <AdSlot type="native" id="home-feed-1" />}
+            </>))}
+            {latest.length <= 3 && <AdSlot type="native" id="home-feed-1" />}
+          </div>
+        </section>
+      )}
+      {strips.map(({ c, items }) => (
+        <section aria-labelledby={`h-${c}`}>
+          <h2 id={`h-${c}`} class="section-title">{CATEGORY_META[c].label}<a href={`/${c}/`}>See all</a></h2>
+          <div class="grid">{items.map((a) => <ArticleCard article={a} variant="standard" />)}</div>
+        </section>
+      ))}
+      <section class="newsletter" aria-labelledby="nl-h">
+        <h2 id="nl-h">Get the best of Daily Discover</h2>
+        <p>One short email with our most surprising stories. Newsletter signup is coming soon.</p>
+      </section>
+    </div>
+    <aside class="aside" aria-label="Sidebar">
+      <div class="aside-sticky">
+        <AdSlot type="300x250" id="home-sidebar-1" />
+        <h2 class="section-title">Trending</h2>
+        <ol class="trend">{all.slice(0, 5).map((a) => <li><a href={`/${a.data.category}/${a.id.split('/').pop()}/`}>{a.data.title}</a></li>)}</ol>
+      </div>
+    </aside>
+  </div>
+</BaseLayout>
+<style>
+.hero{display:grid;gap:var(--s4)}
+@media(min-width:768px){.hero{grid-template-columns:1.6fr 1fr}.secondary{display:flex;flex-direction:column;gap:var(--s3)}}
+.secondary{display:grid;gap:var(--s3)}
+.feed{display:flex;flex-direction:column;gap:var(--s4)}
+.newsletter{margin-top:var(--s5);padding:var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);font-family:var(--font-ui)}
+.trend{padding-left:var(--s3);font-family:var(--font-ui);font-size:var(--fs-sm);display:grid;gap:var(--s2)}
+</style>
