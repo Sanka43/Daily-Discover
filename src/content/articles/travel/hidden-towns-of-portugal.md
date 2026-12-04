@@ -1,11 +1,11 @@
----
+﻿---
 title: "Five Hidden Towns in Portugal Worth the Detour"
 description: "Quiet Portuguese towns that most itineraries skip, and why to visit. Sample content for template testing, replace before launch."
 category: travel
 tags: [portugal, europe]
 author: alex-rivera
 publishDate: 2026-12-01
-heroImage: /images/sample-hero.svg
+heroImage: "/images/articles/hidden-towns-of-portugal.jpg"
 heroAlt: "Placeholder hero image"
 featured: false
 draft: false

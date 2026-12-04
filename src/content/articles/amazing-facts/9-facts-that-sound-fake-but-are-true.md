@@ -1,11 +1,11 @@
----
+﻿---
 title: "9 True Facts That Sound Fake (and the Science Behind Them)"
 description: "From honey that never spoils to a planet where a day outlasts the year, nine surprising facts that are true, with the evidence that backs each one."
 category: "amazing-facts"
 tags: ["amazing facts", "science", "history", "nature", "space"]
 author: "spark-ellis"
 publishDate: 2026-12-04
-heroImage: "/images/sample-hero.svg"
+heroImage: "/images/articles/9-facts-that-sound-fake-but-are-true.jpg"
 heroAlt: "A collage-style illustration of honey, an octopus, Venus and a lightning bolt representing surprising true facts"
 featured: true
 draft: false

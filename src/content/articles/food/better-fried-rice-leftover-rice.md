@@ -1,11 +1,11 @@
----
+﻿---
 title: "Better Fried Rice: Use Leftover Rice the Safe and Smart Way"
 description: "Restaurant-style fried rice starts with cold, day-old rice. Learn why, how to store rice safely, and a flexible 15-minute method for any pantry."
 category: "food"
 tags: ["fried rice", "easy dinners", "food safety", "leftovers"]
 author: "luna-reyes"
 publishDate: 2026-12-04
-heroImage: "/images/sample-hero.svg"
+heroImage: "/images/articles/better-fried-rice-leftover-rice.jpg"
 heroAlt: "A wok of golden fried rice with egg, scallions and peas steaming on a wooden table"
 featured: false
 draft: false

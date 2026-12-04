@@ -1,11 +1,11 @@
----
+﻿---
 title: "Why Octopuses Have Three Hearts"
 description: "The surprising biology behind the octopus and its three hearts. Sample content for template testing, replace before launch."
 category: amazing-facts
 tags: [animals, ocean]
 author: daily-discover-staff
 publishDate: 2026-12-01
-heroImage: /images/sample-hero.svg
+heroImage: "/images/articles/octopus-three-hearts.jpg"
 heroAlt: "Placeholder hero image"
 featured: false
 draft: false

@@ -1,11 +1,11 @@
----
+﻿---
 title: "Why You Think Everyone Is Watching You (They Aren't)"
 description: "The spotlight effect explained: why we overestimate how much others notice us, plus three more everyday mind quirks backed by real psychology studies."
 category: "psychology"
 tags: ["psychology", "spotlight effect", "cognitive bias", "everyday behavior"]
 author: "spark-ellis"
 publishDate: 2026-12-04
-heroImage: "/images/sample-hero.svg"
+heroImage: "/images/articles/why-we-think-everyone-is-watching-us.jpg"
 heroAlt: "A lone person standing in a bright spotlight while a crowd behind them looks elsewhere"
 featured: false
 draft: false

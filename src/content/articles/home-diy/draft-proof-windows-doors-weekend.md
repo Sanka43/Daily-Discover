@@ -1,11 +1,11 @@
----
+﻿---
 title: "How to Draft-Proof Windows and Doors in One Weekend"
 description: "Stop heat leaks and cut energy bills with cheap weatherstripping and caulk. A simple weekend plan, tool list, and safety tips for renters and owners."
 category: "home-diy"
 tags: ["draft proofing", "energy saving", "weatherstripping", "home repair"]
 author: "luna-reyes"
 publishDate: 2026-12-04
-heroImage: "/images/sample-hero.svg"
+heroImage: "/images/articles/draft-proof-windows-doors-weekend.jpg"
 heroAlt: "A person applying a bead of white caulk around a window frame with a caulking gun"
 featured: false
 draft: false

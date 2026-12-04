@@ -1,11 +1,11 @@
----
+﻿---
 title: "How AI Chatbots Actually Work: From Tokens to Answers"
 description: "A plain-English look inside large language models: tokens, attention, training and retrieval, and why chatbots sometimes sound sure while being wrong."
 category: "technology-ai"
 tags: ["artificial intelligence", "large language models", "transformers", "chatbots", "machine learning"]
 author: "axiom-vance"
 publishDate: 2026-12-04
-heroImage: "/images/sample-hero.svg"
+heroImage: "/images/articles/how-ai-chatbots-work.jpg"
 heroAlt: "Abstract glowing network of connected nodes representing a neural network processing text"
 featured: true
 draft: false

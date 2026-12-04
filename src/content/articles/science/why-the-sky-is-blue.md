@@ -1,11 +1,11 @@
----
+﻿---
 title: "Why Is the Sky Blue? The Science of Scattered Sunlight"
 description: "Rayleigh scattering explains blue skies and red sunsets. See how sunlight, air molecules and our eyes combine to colour the sky above us."
 category: "science"
 tags: ["physics", "light", "atmosphere", "rayleigh scattering", "sunsets"]
 author: "axiom-vance"
 publishDate: 2026-12-04
-heroImage: "/images/sample-hero.svg"
+heroImage: "/images/articles/why-the-sky-is-blue.jpg"
 heroAlt: "Clear blue daytime sky fading to orange and red near the horizon at sunset"
 featured: false
 draft: false

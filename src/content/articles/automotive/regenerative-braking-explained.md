@@ -1,11 +1,11 @@
----
+﻿---
 title: "Regenerative Braking Explained: How Electric Cars Recycle Motion"
 description: "How regenerative braking turns an electric motor into a generator, why it saves energy and brake pads, and how to drive to get the most from it."
 category: "automotive"
 tags: ["electric vehicles", "regenerative braking", "hybrid cars", "efficiency", "car technology"]
 author: "axiom-vance"
 publishDate: 2026-12-04
-heroImage: "/images/sample-hero.svg"
+heroImage: "/images/articles/regenerative-braking-explained.jpg"
 heroAlt: "Electric car slowing down on a city street with a glowing energy flow graphic over the wheels"
 featured: false
 draft: false

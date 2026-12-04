@@ -1,11 +1,11 @@
----
+﻿---
 title: "The Hidden Sounds of Movies: Foley, Wilhelm Screams and Lightsabers"
 description: "How movie sound is really made: Foley artists, the famous Wilhelm scream and Ben Burtt's clever tricks behind Star Wars sounds, explained for curious viewers."
 category: "entertainment"
 tags: ["movies", "sound design", "Star Wars", "Foley", "film history"]
 author: "spark-ellis"
 publishDate: 2026-12-04
-heroImage: "/images/sample-hero.svg"
+heroImage: "/images/articles/hidden-sounds-of-the-movies.jpg"
 heroAlt: "A Foley artist in a recording studio crushing a bag of cornstarch while watching a film on a screen"
 featured: false
 draft: false
