@@ -652,16 +652,55 @@
     $('faq-list').appendChild(row);
   }
 
+  function updateHeroPreview() {
+    const val = $('ed-hero-image').value.trim();
+    const img = $('ed-hero-preview');
+    const empty = $('hero-preview-empty');
+    if (!val) {
+      img.classList.add('hidden');
+      empty.classList.remove('hidden');
+      return;
+    }
+    const found = state.media.find((m) => m.publicUrl === val);
+    img.src = found ? found.rawUrl : val;
+    img.classList.remove('hidden');
+    empty.classList.add('hidden');
+  }
+
   function updateCountersAndPreview() {
-    const tLen = $('ed-title').value.length;
+    const titleVal = $('ed-title').value;
+    const tLen = titleVal.length;
     const tEl = $('ed-title-count');
     tEl.textContent = `${tLen} / 110`;
     tEl.className = `counter ${tLen > 110 ? 'bad' : tLen > 0 ? 'ok' : ''}`;
 
-    const dLen = $('ed-description').value.length;
+    const descVal = $('ed-description').value;
+    const dLen = descVal.length;
     const dEl = $('ed-desc-count');
     dEl.textContent = `${dLen} / 170`;
-    dEl.className = `counter ${dLen >= 50 && dLen <= 170 ? 'ok' : dLen > 0 ? 'warn' : ''}`;
+    const isGoodDesc = dLen >= 50 && dLen <= 170;
+    dEl.className = `counter ${isGoodDesc ? 'ok' : dLen > 0 ? 'warn' : ''}`;
+
+    const bar = $('ed-desc-bar');
+    if (bar) {
+      bar.style.width = `${Math.min(100, Math.round((dLen / 170) * 100))}%`;
+      bar.style.background = isGoodDesc ? 'var(--green)' : dLen > 0 ? 'var(--amber)' : 'var(--border)';
+    }
+
+    const cat = $('ed-category').value || 'news';
+    const slug = $('ed-slug').value.trim() || 'article-slug';
+    if ($('ed-url-cat')) $('ed-url-cat').textContent = cat;
+    if ($('serp-url')) $('serp-url').textContent = `dailydiscover.xyz › ${cat} › ${slug}`;
+    if ($('serp-title')) $('serp-title').textContent = titleVal.trim() || 'Article Title Preview';
+    if ($('serp-desc')) $('serp-desc').textContent = descVal.trim() || 'Your meta description will appear here in Google search results...';
+
+    const chipsEl = $('ed-tags-chips');
+    if (chipsEl) {
+      const tags = $('ed-tags').value.split(',').map((s) => s.trim()).filter(Boolean);
+      chipsEl.innerHTML = tags.map((t) => `<span class="tag-chip">#${escapeHtml(t)}</span>`).join('');
+    }
+
+    updateHeroPreview();
 
     const body = $('ed-body').value;
     const words = body.trim() ? body.trim().split(/\s+/).length : 0;
@@ -785,6 +824,7 @@
         const url = btn.dataset.pick;
         if (state.mediaPickMode === 'hero') {
           $('ed-hero-image').value = url;
+          updateHeroPreview();
         } else if (state.mediaPickMode === 'markdown') {
           insertAtCursor($('ed-body'), `![Image description](${url})`);
           updateCountersAndPreview();
@@ -810,7 +850,10 @@
       await ghPutFile(repoPath, b64, `Upload optimized image: ${filename}`, existing?.sha || null, true);
 
       const publicUrl = `/images/articles/${filename}`;
-      if (setAsHero) $('ed-hero-image').value = publicUrl;
+      if (setAsHero) {
+        $('ed-hero-image').value = publicUrl;
+        updateHeroPreview();
+      }
       showToast(`Uploaded ${filename} (${Math.round(blob.size / 1024)} KB)`, 'success');
       await syncAll();
     } catch (err) {
@@ -980,14 +1023,23 @@
     });
     $('ed-slug').addEventListener('input', () => {
       state.slugManual = true;
+      updateCountersAndPreview();
     });
+    $('ed-category').addEventListener('change', updateCountersAndPreview);
+    $('ed-tags').addEventListener('input', updateCountersAndPreview);
+    $('ed-hero-image').addEventListener('input', updateHeroPreview);
     $('ed-description').addEventListener('input', updateCountersAndPreview);
     $('ed-body').addEventListener('input', updateCountersAndPreview);
 
-    $('toggle-preview-btn').addEventListener('click', () => {
-      const split = $('md-split');
-      const hidden = split.classList.toggle('no-preview');
-      $('toggle-preview-btn').textContent = hidden ? 'Show Preview' : 'Hide Preview';
+    $('editor-view-mode').querySelectorAll('.seg-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        $('editor-view-mode').querySelectorAll('.seg-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const split = $('md-split');
+        split.classList.remove('mode-write', 'mode-preview');
+        if (btn.dataset.mode === 'write') split.classList.add('mode-write');
+        if (btn.dataset.mode === 'preview') split.classList.add('mode-preview');
+      });
     });
 
     $('md-toolbar').querySelectorAll('button[data-md]').forEach((btn) => {

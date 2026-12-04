@@ -240,136 +240,155 @@
               <span id="editor-stats" class="muted-text">0 words · 1 min read</span>
             </div>
             <div class="editor-topbar-actions">
-              <button id="save-draft-btn" class="btn btn-secondary">Save as Draft</button>
-              <button id="publish-btn" class="btn btn-primary">Publish Article</button>
+              <div class="segmented" id="editor-view-mode" role="group" aria-label="Editor layout">
+                <button type="button" class="seg-btn" data-mode="write">Write</button>
+                <button type="button" class="seg-btn active" data-mode="split">Split</button>
+                <button type="button" class="seg-btn" data-mode="preview">Preview</button>
+              </div>
+              <button id="save-draft-btn" class="btn btn-secondary">Save Draft</button>
+              <button id="publish-btn" class="btn btn-primary">Publish</button>
             </div>
           </div>
 
-          <div class="editor-layout">
-            <div class="editor-main">
-              <div class="card form-card">
-                <div class="field-row">
-                  <div class="field flex-2">
-                    <div class="label-row">
-                      <label for="ed-title">Title *</label>
-                      <span id="ed-title-count" class="counter">0 / 110</span>
-                    </div>
-                    <input id="ed-title" type="text" maxlength="110" placeholder="Enter compelling headline..." required />
+          <div class="studio-grid">
+            <!-- Main Writing Canvas -->
+            <div class="studio-canvas">
+              <div class="card headline-card">
+                <div class="headline-top">
+                  <div class="url-preview">
+                    <span>dailydiscover.xyz/</span><span id="ed-url-cat">news</span><span>/</span><input id="ed-slug" class="slug-inline" type="text" placeholder="article-slug" required /><span>/</span>
                   </div>
-                  <div class="field flex-1">
-                    <label for="ed-slug">URL Slug *</label>
-                    <input id="ed-slug" type="text" placeholder="my-article-slug" required />
-                  </div>
+                  <span id="ed-title-count" class="counter">0 / 110</span>
                 </div>
-
-                <div class="field">
-                  <div class="label-row">
-                    <label for="ed-description">Meta Description * (50–170 chars)</label>
-                    <span id="ed-desc-count" class="counter">0 / 170</span>
-                  </div>
-                  <textarea id="ed-description" rows="2" maxlength="170" placeholder="Concise SEO summary between 50 and 170 characters..."></textarea>
-                </div>
-
-                <div class="field-row">
-                  <div class="field">
-                    <label for="ed-category">Category *</label>
-                    <select id="ed-category"></select>
-                  </div>
-                  <div class="field">
-                    <label for="ed-author">Author *</label>
-                    <select id="ed-author"></select>
-                  </div>
-                  <div class="field">
-                    <label for="ed-publish-date">Publish Date *</label>
-                    <input id="ed-publish-date" type="date" />
-                  </div>
-                  <div class="field">
-                    <label for="ed-updated-date">Updated Date</label>
-                    <input id="ed-updated-date" type="date" />
-                  </div>
-                </div>
-
-                <div class="field-row">
-                  <div class="field flex-1">
-                    <label for="ed-tags">Tags (comma separated)</label>
-                    <input id="ed-tags" type="text" placeholder="ai, productivity, guide" />
-                  </div>
-                  <div class="field flex-1 flags-box">
-                    <label class="checkbox-row">
-                      <input id="ed-featured" type="checkbox" />
-                      <span>Featured Article</span>
-                    </label>
-                    <label class="checkbox-row">
-                      <input id="ed-draft" type="checkbox" />
-                      <span>Draft (hidden from site)</span>
-                    </label>
-                  </div>
-                </div>
-
-                <div class="field-row" style="margin-bottom:0;">
-                  <div class="field flex-2">
-                    <label for="ed-hero-image">Hero Image Path *</label>
-                    <div class="input-group">
-                      <input id="ed-hero-image" type="text" placeholder="/images/articles/example.jpg" />
-                      <button id="browse-hero-btn" type="button" class="btn btn-secondary btn-sm">Browse</button>
-                      <button id="upload-hero-btn" type="button" class="btn btn-secondary btn-sm">Upload</button>
-                      <input id="hero-file-input" type="file" accept="image/*" class="hidden" />
-                    </div>
-                  </div>
-                  <div class="field flex-1">
-                    <label for="ed-hero-alt">Hero Image Alt Text *</label>
-                    <input id="ed-hero-alt" type="text" placeholder="Describe the image for SEO..." />
-                  </div>
-                </div>
+                <input id="ed-title" class="headline-input" type="text" maxlength="110" placeholder="Article headline..." required />
               </div>
 
               <div class="card markdown-card">
                 <div class="md-toolbar" id="md-toolbar">
                   <button type="button" data-md="h2" title="Heading 2">H2</button>
                   <button type="button" data-md="h3" title="Heading 3">H3</button>
+                  <span class="tb-sep"></span>
                   <button type="button" data-md="bold" title="Bold"><strong>B</strong></button>
                   <button type="button" data-md="italic" title="Italic"><em>I</em></button>
                   <button type="button" data-md="link" title="Insert Link">Link</button>
+                  <span class="tb-sep"></span>
                   <button type="button" data-md="ul" title="Bullet List">• List</button>
                   <button type="button" data-md="ol" title="Numbered List">1. List</button>
                   <button type="button" data-md="quote" title="Blockquote">“Quote”</button>
                   <button type="button" data-md="code" title="Code Block">&lt;/&gt;</button>
-                  <button type="button" id="md-insert-img-btn" title="Insert Image">Image</button>
-                  <div class="md-view-toggle">
-                    <button type="button" id="toggle-preview-btn" class="btn btn-ghost btn-sm">Hide Preview</button>
-                  </div>
+                  <button type="button" id="md-insert-img-btn" title="Insert Image">🖼 Image</button>
                 </div>
 
                 <div id="md-split" class="md-split">
-                  <textarea id="ed-body" class="md-textarea" placeholder="Write your article in Markdown..."></textarea>
+                  <textarea id="ed-body" class="md-textarea" placeholder="Start writing your story in Markdown..."></textarea>
                   <div id="ed-preview" class="md-preview"></div>
                 </div>
               </div>
+            </div>
 
-              <details class="card advanced-card">
-                <summary>Advanced SEO: FAQ Schema, Sources &amp; Redirects</summary>
+            <!-- Right Inspector Sidebar -->
+            <aside class="studio-inspector">
+              <!-- Hero Image Card -->
+              <div class="card inspector-card">
+                <div class="inspector-title">Hero Image</div>
+                <div id="hero-preview-box" class="hero-preview-box">
+                  <img id="ed-hero-preview" class="hidden" src="" alt="" />
+                  <div id="hero-preview-empty" class="hero-empty">
+                    <span>1200 × 675 Hero Image</span>
+                    <small>Upload auto-optimizes to JPEG</small>
+                  </div>
+                </div>
+                <div class="field">
+                  <div class="input-group">
+                    <input id="ed-hero-image" type="text" placeholder="/images/articles/example.jpg" />
+                    <button id="browse-hero-btn" type="button" class="btn btn-secondary btn-sm">Browse</button>
+                    <button id="upload-hero-btn" type="button" class="btn btn-primary btn-sm">Upload</button>
+                    <input id="hero-file-input" type="file" accept="image/*" class="hidden" />
+                  </div>
+                </div>
+                <div class="field" style="margin-top:8px;">
+                  <label for="ed-hero-alt">Alt Text *</label>
+                  <input id="ed-hero-alt" type="text" placeholder="Describe image for SEO &amp; accessibility..." />
+                </div>
+              </div>
+
+              <!-- Publishing & Taxonomy Card -->
+              <div class="card inspector-card">
+                <div class="inspector-title">Publishing</div>
+                <div class="field-row" style="margin-bottom:10px;">
+                  <div class="field flex-1" style="min-width:130px;">
+                    <label for="ed-category">Category *</label>
+                    <select id="ed-category"></select>
+                  </div>
+                  <div class="field flex-1" style="min-width:130px;">
+                    <label for="ed-author">Author *</label>
+                    <select id="ed-author"></select>
+                  </div>
+                </div>
+                <div class="field-row" style="margin-bottom:10px;">
+                  <div class="field flex-1" style="min-width:130px;">
+                    <label for="ed-publish-date">Publish Date *</label>
+                    <input id="ed-publish-date" type="date" />
+                  </div>
+                  <div class="field flex-1" style="min-width:130px;">
+                    <label for="ed-updated-date">Updated Date</label>
+                    <input id="ed-updated-date" type="date" />
+                  </div>
+                </div>
+                <div class="field" style="margin-bottom:10px;">
+                  <label for="ed-tags">Tags (comma separated)</label>
+                  <input id="ed-tags" type="text" placeholder="ai, productivity, guide" />
+                  <div id="ed-tags-chips" class="tag-chips"></div>
+                </div>
+                <div class="switch-list">
+                  <label class="switch-row">
+                    <span>Featured Article</span>
+                    <input id="ed-featured" type="checkbox" class="switch" />
+                  </label>
+                  <label class="switch-row">
+                    <span>Save as Draft</span>
+                    <input id="ed-draft" type="checkbox" class="switch" />
+                  </label>
+                </div>
+              </div>
+
+              <!-- SEO & SERP Preview Card -->
+              <div class="card inspector-card">
+                <div class="label-row" style="margin-bottom:6px;">
+                  <span class="inspector-title" style="margin:0;">SEO &amp; Search Preview</span>
+                  <span id="ed-desc-count" class="counter">0 / 170</span>
+                </div>
+                <textarea id="ed-description" rows="3" maxlength="170" placeholder="Meta description (50–170 chars)..."></textarea>
+                <div class="desc-bar-bg"><div id="ed-desc-bar" class="desc-bar-fill"></div></div>
+                <div class="serp-box">
+                  <div class="serp-url" id="serp-url">dailydiscover.xyz › news › article-slug</div>
+                  <div class="serp-title" id="serp-title">Article Title Preview</div>
+                  <div class="serp-desc" id="serp-desc">Your meta description will appear here in Google search results...</div>
+                </div>
+              </div>
+
+              <!-- Advanced SEO -->
+              <details class="card inspector-card advanced-card">
+                <summary>FAQ Schema, Sources &amp; Redirects</summary>
                 <div class="advanced-body">
                   <div class="field">
                     <div class="label-row">
-                      <label>FAQ Items (JSON-LD &amp; Article FAQ)</label>
+                      <label>FAQ Items</label>
                       <button id="add-faq-btn" type="button" class="btn btn-secondary btn-sm">+ Add FAQ</button>
                     </div>
                     <div id="faq-list" class="faq-list"></div>
                   </div>
-
-                  <div class="field-row">
-                    <div class="field flex-1">
-                      <label for="ed-sources">Sources (one URL per line)</label>
-                      <textarea id="ed-sources" rows="3" placeholder="https://example.com/study"></textarea>
-                    </div>
-                    <div class="field flex-1">
-                      <label for="ed-redirects">Redirect From (one path per line)</label>
-                      <textarea id="ed-redirects" rows="3" placeholder="/old-category/old-slug/"></textarea>
-                    </div>
+                  <div class="field">
+                    <label for="ed-sources">Sources (one URL per line)</label>
+                    <textarea id="ed-sources" rows="2" placeholder="https://example.com/study"></textarea>
+                  </div>
+                  <div class="field">
+                    <label for="ed-redirects">Redirect From (one path per line)</label>
+                    <textarea id="ed-redirects" rows="2" placeholder="/old-category/old-slug/"></textarea>
                   </div>
                 </div>
               </details>
-            </div>
+            </aside>
           </div>
         </section>
 
