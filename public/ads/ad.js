@@ -9,6 +9,7 @@
       containerId: 'container-8cedabc4cafb1807aa90fd92e1b73b5b',
     },
     socialBar: 'https://bauval.org/14/69cbd8222ba126549563fe9fba81e606',
+    popunder: 'https://abscloud.org/1/716e8bfe29ab26a6acd439879278f12a',
   };
 
   function injectScript(src, attrs, parent) {
@@ -69,6 +70,25 @@
     window.addEventListener('scroll', fire, { once: true, passive: true });
   }
 
+  // 2b. Popunder: only after the reader has scrolled or clicked, once per browser session,
+  // never on legal/info pages (consent is already checked before this file loads).
+  function initPopunder() {
+    if (!ADSTERRA.popunder) return;
+    if (/^\/(privacy-policy|terms|about|contact|editorial-policy)\/?$/.test(location.pathname)) return;
+    try { if (sessionStorage.getItem('dd_pop')) return; } catch (e) {}
+    var fired = false;
+    var fire = function () {
+      if (fired) return;
+      fired = true;
+      window.removeEventListener('scroll', fire);
+      window.removeEventListener('pointerdown', fire);
+      try { sessionStorage.setItem('dd_pop', '1'); } catch (e) {}
+      injectScript(ADSTERRA.popunder);
+    };
+    window.addEventListener('scroll', fire, { once: true, passive: true });
+    window.addEventListener('pointerdown', fire, { once: true, passive: true });
+  }
+
   // 3. Smartlink (fills [data-smartlink] links and empty 300x250 sidebar slots)
   function initSmartlink() {
     if (!ADSTERRA.smartlink) return;
@@ -121,6 +141,7 @@
     lockTabTitle();
     initNativeBanner();
     initDelayedScripts();
+    initPopunder();
     initSmartlink();
   }
 
