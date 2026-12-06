@@ -65,10 +65,11 @@ const jsonLd = [
           )}
           {author && <AuthorBox name={author.data.name} role={author.data.role} bio={author.data.bio} avatar={author.data.avatar} social={author.data.social} />}
         </div>
+        <AdSlot type="native" id="pre-related" />
         <RelatedArticles articles={related} />
       </article>
       <aside class="aside" aria-label="Sidebar">
-        <div class="aside-sticky"><AdSlot type="300x250" id="article-sidebar-1" /></div>
+        <div class="aside-sticky"><AdSlot type="300x250" id="article-sidebar-1" /><AdSlot type="300x250" id="article-sidebar-2" /></div>
       </aside>
     </div>
   </div>

@@ -31,6 +31,7 @@ const jsonLd = [
             {latest.map((a, i) => (<>
               <ArticleCard article={a} variant="list" />
               {i === 3 && <AdSlot type="native" id="home-feed-1" />}
+              {i === 9 && <AdSlot type="native" id="home-feed-2" />}
             </>))}
             {latest.length <= 3 && <AdSlot type="native" id="home-feed-1" />}
           </div>

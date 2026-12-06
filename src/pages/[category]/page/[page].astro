@@ -31,7 +31,7 @@ const meta = CATEGORY_META[category];
     <div class="page-head"><Breadcrumb items={[{ name: 'Home', href: '/' }, { name: meta.label, href: `/${category}/` }, { name: `Page ${page}` }]} /><h1>{meta.label}</h1></div>
     <div class="layout with-aside">
       <div>
-        <div class="grid">{items.map((a) => <ArticleCard article={a} />)}</div>
+        <div class="grid">{items.map((a, i) => (<><ArticleCard article={a} />{i === 3 && <div style="grid-column:1/-1"><AdSlot type="native" id="cat-feed-1" /></div>}</>))}</div>
         <Pagination current={page} total={total} base={`/${category}/`} />
       </div>
       <aside class="aside" aria-label="Sidebar"><div class="aside-sticky"><AdSlot type="300x250" id="cat-sidebar-1" /></div></aside>

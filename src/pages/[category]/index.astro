@@ -26,7 +26,7 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', i
         {items.length === 0 && <p>New stories are on the way. Check back soon.</p>}
         {featured && <ArticleCard article={featured} variant="hero" eager />}
         {pageItems.length > 0 && <h2 class="section-title">Latest in {meta.label}</h2>}
-        <div class="grid">{pageItems.map((a) => <ArticleCard article={a} />)}</div>
+        <div class="grid">{pageItems.map((a, i) => (<><ArticleCard article={a} />{i === 3 && <div style="grid-column:1/-1"><AdSlot type="native" id="cat-feed-1" /></div>}</>))}</div>
         <Pagination current={1} total={total} base={`/${category}/`} />
       </div>
       <aside class="aside" aria-label="Sidebar"><div class="aside-sticky"><AdSlot type="300x250" id="cat-sidebar-1" /></div></aside>
