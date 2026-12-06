@@ -31,6 +31,9 @@ h1,h2,h3{font-family:var(--font-display);line-height:1.15;letter-spacing:-.01em;
 .prose h3{font-size:var(--fs-lg);margin-top:var(--s4)}
 .prose blockquote{margin:var(--s4) 0;padding-left:var(--s3);border-left:4px solid var(--accent);font-family:var(--font-display);font-size:var(--fs-lg);font-style:italic}
 .prose img{border-radius:var(--radius)}
+.prose table{display:block;overflow-x:auto;width:100%;border-collapse:collapse;margin:var(--s4) 0;font-size:.95em}
+.prose th,.prose td{border:1px solid var(--line);padding:10px 12px;text-align:left}
+.prose th{background:var(--ad-bg);font-weight:700}
 .pagination{display:flex;gap:var(--s1);justify-content:center;align-items:center;margin-block:var(--s5);font:600 var(--fs-sm) var(--font-ui);flex-wrap:wrap}
 .pagination a,.pagination span{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 12px;border:1px solid var(--line);border-radius:var(--radius);text-decoration:none}
 .pagination [aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}

@@ -576,6 +576,9 @@ input:focus, select:focus, textarea:focus {
   background: var(--surface);
   border-radius: 0 8px 8px 0;
 }
+.md-preview table { width: 100%; border-collapse: collapse; margin: 14px 0; }
+.md-preview th, .md-preview td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+.md-preview th { background: var(--surface); }
 .md-preview pre {
   background: #090b0f;
   color: #f8fafc;

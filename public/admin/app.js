@@ -257,8 +257,16 @@
     let html = escapeHtml(md || '');
     // Code blocks
     html = html.replace(/```([\s\S]*?)```/g, (_, code) => `<pre><code>${code.trim()}</code></pre>`);
+    // Tables (GFM)
+    html = html.replace(/(?:^\|.*\|[ \t]*\n?){2,}/gm, (block) => {
+      const rows = block.trim().split('\n').map((l) => l.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim()));
+      if (rows.length < 2 || !rows[1].every((c) => /^:?-{2,}:?$/.test(c))) return block;
+      const th = rows[0].map((c) => `<th>${c}</th>`).join('');
+      const body = rows.slice(2).map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('');
+      return `<table><thead><tr>${th}</tr></thead><tbody>${body}</tbody></table>\n\n`;
+    });
     // Headings
-    html = html.replace(/^### (.+)$/gm, '<h3>$1</h3>');
+    html = html.replace(/^###(.+)$/gm, '<h3>$1</h3>');
     html = html.replace(/^## (.+)$/gm, '<h2>$1</h2>');
     html = html.replace(/^# (.+)$/gm, '<h1>$1</h1>');
     // Blockquotes
@@ -279,7 +287,7 @@
       .map((block) => {
         const t = block.trim();
         if (!t) return '';
-        if (/^<(h1|h2|h3|ul|ol|blockquote|pre|img)/.test(t)) return t;
+        if (/^<(h1|h2|h3|ul|ol|blockquote|pre|img|table)/.test(t)) return t;
         return `<p>${t.replace(/\n/g, '<br />')}</p>`;
       })
       .join('\n');
@@ -980,6 +988,18 @@
       quote: `\n> ${sel}\n`,
       code: `\n\`\`\`\n${sel}\n\`\`\`\n`,
     };
+    if (type === 'table') {
+      const cols = parseInt(prompt('Columns (1-8):', '3'), 10);
+      if (!cols) return;
+      const rows = parseInt(prompt('Body rows (1-30):', '3'), 10);
+      if (!rows) return;
+      const c = Math.min(Math.max(cols, 1), 8);
+      const r = Math.min(Math.max(rows, 1), 30);
+      const row = (fn) => '| ' + Array.from({ length: c }, (_, i) => fn(i)).join(' | ') + ' |';
+      const lines = [row((i) => `Header ${i + 1}`), row(() => '---')];
+      for (let n = 0; n < r; n++) lines.push(row(() => 'Cell'));
+      map.table = `\n\n${lines.join('\n')}\n\n`;
+    }
     const rep = map[type];
     if (!rep) return;
     ta.value = ta.value.slice(0, start) + rep + ta.value.slice(end);
