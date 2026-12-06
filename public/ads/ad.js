@@ -98,8 +98,10 @@
       a.setAttribute('rel', 'noopener noreferrer sponsored');
     });
 
-    document.querySelectorAll('.ad-slot[data-ad-type="300x250"] .ad-box').forEach(function (box) {
-      if (box.children.length > 0) return;
+    // The first native slot belongs to the Native Banner; every other empty slot gets a labelled Smartlink card.
+    var firstNative = document.querySelector('.ad-slot[data-ad-type="native"] .ad-box');
+    document.querySelectorAll('.ad-slot .ad-box').forEach(function (box) {
+      if (box === firstNative || box.children.length > 0) return;
       var a = document.createElement('a');
       a.href = ADSTERRA.smartlink;
       a.target = '_blank';
