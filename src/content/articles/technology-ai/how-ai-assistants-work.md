@@ -1,13 +1,13 @@
-﻿---
+---
 title: "How AI Assistants Actually Work"
 description: "A plain-language look at the models behind modern AI assistants. Sample content for template testing, replace before launch."
 category: technology-ai
-tags: [ai, explainer]
+tags: ["ai", "explainer"]
 author: alex-rivera
 publishDate: 2026-12-01
 heroImage: "/images/articles/how-ai-assistants-work.jpg"
 heroAlt: "Placeholder hero image"
-featured: true
+featured: false
 draft: false
 sources: ["https://example.com/source"]
 ---
