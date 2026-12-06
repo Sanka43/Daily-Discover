@@ -381,7 +381,7 @@
             description: parsed.data.description || '',
             tags: Array.isArray(parsed.data.tags) ? parsed.data.tags : [],
             author: parsed.data.author || 'daily-discover-staff',
-            publishDate: String(parsed.data.publishDate || '').slice(0, 10),
+            publishDate: String(parsed.data.publishDate || '').trim(),
             updatedDate: parsed.data.updatedDate ? String(parsed.data.updatedDate).slice(0, 10) : '',
             heroImage: parsed.data.heroImage || '',
             heroAlt: parsed.data.heroAlt || '',
@@ -395,7 +395,7 @@
         })
       );
 
-      state.articles.sort((a, b) => (b.publishDate || '').localeCompare(a.publishDate || ''));
+      state.articles.sort((a, b) => pubTime(b.publishDate) - pubTime(a.publishDate));
 
       state.media = mediaNodes.map((n) => ({
         path: n.path,
@@ -509,7 +509,7 @@
       <div class="recent-item" data-edit-path="${escapeHtml(a.path)}">
         <div>
           <div class="recent-title">${escapeHtml(a.title)}</div>
-          <div class="recent-meta">${a.category} · ${a.publishDate}</div>
+          <div class="recent-meta">${a.category} · ${showPubDate(a.publishDate)}</div>
         </div>
         <span class="badge ${a.draft ? 'badge-amber' : 'badge-green'}">${a.draft ? 'Draft' : 'Published'}</span>
       </div>
@@ -553,7 +553,7 @@
         </td>
         <td><span class="badge">${a.category}</span></td>
         <td>${escapeHtml(a.author)}</td>
-        <td>${a.publishDate}</td>
+        <td>${showPubDate(a.publishDate)}</td>
         <td>
           <span class="badge ${a.draft ? 'badge-amber' : 'badge-green'}">${a.draft ? 'Draft' : 'Published'}</span>
           ${a.featured ? '<span class="badge badge-indigo">Featured</span>' : ''}
@@ -624,11 +624,37 @@
     document.querySelector('.sidebar').classList.remove('open');
   }
 
+  // publishDate may be 'YYYY-MM-DD' or a full ISO datetime
+  function pubTime(v) {
+    const t = Date.parse(v || '');
+    return Number.isNaN(t) ? 0 : t;
+  }
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function toLocalInput(v) {
+    if (!v) return '';
+    if (/^\d{4}-\d{2}-\d{2}$/.test(v)) return `${v}T00:00`;
+    const d = new Date(v);
+    if (Number.isNaN(d.getTime())) return String(v).slice(0, 16);
+    return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}T${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+  }
+  function fromLocalInput(v) {
+    if (!v) return '';
+    if (/T00:00$/.test(v)) return v.slice(0, 10);
+    const d = new Date(v);
+    if (Number.isNaN(d.getTime())) return v;
+    return d.toISOString().replace(/\.\d{3}Z$/, 'Z');
+  }
+  function showPubDate(v) {
+    if (!v) return '';
+    if (/^\d{4}-\d{2}-\d{2}$/.test(v)) return v;
+    return toLocalInput(v).replace('T', ' ');
+  }
+
   function openEditor(article = null) {
     state.editingArticle = article;
     state.slugManual = Boolean(article);
 
-    const today = new Date().toISOString().slice(0, 10);
+    const today = toLocalInput(new Date().toISOString());
     $('editor-mode-badge').textContent = article ? 'Editing' : 'New Article';
     $('save-btn').classList.toggle('hidden', !article);
     $('ed-title').value = article ? article.title : '';
@@ -636,7 +662,7 @@
     $('ed-description').value = article ? article.description : '';
     $('ed-category').value = article ? article.category : CATEGORIES[0];
     $('ed-author').value = article ? article.author : (state.authors[0]?.slug || 'daily-discover-staff');
-    $('ed-publish-date').value = article ? article.publishDate : today;
+    $('ed-publish-date').value = article ? toLocalInput(article.publishDate) : today;
     $('ed-updated-date').value = article ? article.updatedDate : '';
     $('ed-tags').value = article ? article.tags.join(', ') : '';
     $('ed-featured').checked = article ? article.featured : false;
@@ -734,7 +760,7 @@
     const description = $('ed-description').value.trim();
     const category = $('ed-category').value;
     const author = $('ed-author').value;
-    const publishDate = $('ed-publish-date').value;
+    const publishDate = fromLocalInput($('ed-publish-date').value);
     const updatedDate = $('ed-updated-date').value;
     const heroImage = $('ed-hero-image').value.trim();
     const heroAlt = $('ed-hero-alt').value.trim();
