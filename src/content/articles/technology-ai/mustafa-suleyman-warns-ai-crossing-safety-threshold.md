@@ -7,7 +7,7 @@ author: axiom-vance
 publishDate: 2026-12-05
 heroImage: "/images/articles/mustafa-suleyman-warns-ai-crossing-safety-threshold.png"
 heroAlt: "Minimalist glass prism refracting glowing neural light lines on a dark slate desk, symbolizing AI alignment"
-featured: true
+featured: false
 draft: false
 faq:
   - q: "What did Mustafa Suleyman say about AI safety thresholds?"
