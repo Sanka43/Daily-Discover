@@ -1,18 +1,14 @@
 ---
 title: "Why Unfinished Tasks Haunt Your Mind (and a Simple Fix)"
 description: "The Zeigarnik effect explains why open to-dos nag at you. Research suggests that making a specific plan can quiet the mental noise before the holidays."
-category: "psychology"
+category: psychology
 tags: ["psychology", "productivity", "zeigarnik effect", "memory", "holiday stress"]
-author: "spark-ellis"
+author: spark-ellis
 publishDate: 2026-12-07
-heroImage: "/images/articles/why-unfinished-tasks-haunt-your-mind.png"
-heroAlt: "Desk with a handwritten to-do list, sticky notes and a mug under floating thought bubbles"
+heroImage: "/images/articles/geminigeneratedimageuryo4juryo4juryo.jpg"
+heroAlt: "Why Unfinished Tasks Haunt Your Mind (and a Simple Fix)"
 featured: false
 draft: false
-sources:
-  - "https://psycnet.apa.org/record/2011-12116-001"
-  - "https://www.apa.org/topics/memory"
-  - "https://en.wikipedia.org/wiki/Zeigarnik_effect"
 faq:
   - q: "What is the Zeigarnik effect?"
     a: "It is the idea that people remember unfinished tasks better than finished ones. It is named after Bluma Zeigarnik, who reported on it in the 1920s."
@@ -20,6 +16,7 @@ faq:
     a: "Results are mixed. Later studies found the memory advantage for interrupted tasks is not reliable, but the broader finding that unfinished goals keep intruding on thought has support."
   - q: "Do I have to finish a task to stop thinking about it?"
     a: "Not according to a 2011 study by Masicampo and Baumeister. Making a specific plan for the task reduced intrusive thoughts about it."
+sources: ["https://psycnet.apa.org/record/2011-12116-001", "https://www.apa.org/topics/memory", "https://en.wikipedia.org/wiki/Zeigarnik_effect"]
 ---
 
 It is 11 p.m. and you are trying to sleep. Then it arrives: the gift you have not bought, the email you never answered, the form still half filled. The task is not urgent tonight, yet your mind keeps replaying it. Psychologists have a name for part of this, and a practical idea for calming it.
