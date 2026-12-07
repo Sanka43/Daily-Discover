@@ -6,7 +6,7 @@ tags: ["Siloam Springs", "Arkansas tornado", "EF-3 tornado", "severe weather", "
 author: daily-discover-staff
 publishDate: 2026-12-07
 heroImage: "/images/articles/geminigeneratedimage4oz7064oz7064oz7.jpg"
-heroAlt: "Siloam Springs Tornado: What We Know About Arkansas's EF-3 Storm"
+heroAlt: "Illustrative image"
 featured: false
 draft: false
 faq:
