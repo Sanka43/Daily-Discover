@@ -7,7 +7,7 @@ author: daily-discover-staff
 publishDate: 2026-12-07
 heroImage: "/images/articles/geminigeneratedimage4oz7064oz7064oz7.jpg"
 heroAlt: "Illustrative image"
-featured: false
+featured: true
 draft: false
 faq:
   - q: "How strong was the Siloam Springs tornado?"
