@@ -1,17 +1,15 @@
-﻿---
+---
 title: "Slow Travel: How to Spend a Full Week in One Place and Love It"
 description: "Skip the checklist itinerary. Here is how to plan a week in a single town or neighborhood, what to pack, and how to make a place feel like yours."
-category: "travel"
+category: travel
 tags: ["slow travel", "travel tips", "itinerary", "budget travel"]
-author: "luna-reyes"
+author: luna-reyes
 publishDate: 2026-12-04
 heroImage: "/images/articles/slow-travel-one-week-one-place.jpg"
 heroAlt: "A quiet cobblestone street at morning with a cafe table set outside and soft light on old buildings"
-featured: true
+featured: false
 draft: false
-sources:
-  - "https://whc.unesco.org/en/list/"
-  - "https://www.unwto.org/sustainable-development"
+sources: ["https://whc.unesco.org/en/list/", "https://www.unwto.org/sustainable-development"]
 ---
 
 Most trips follow the same arc. You land, you sprint between landmarks, and by day five you cannot remember which church was which. Slow travel flips that. You pick one place, stay for a week, and let the trip unfold at walking pace.
