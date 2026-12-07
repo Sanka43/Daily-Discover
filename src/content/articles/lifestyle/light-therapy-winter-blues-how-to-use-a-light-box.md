@@ -1,18 +1,14 @@
 ---
 title: "Winter Blues? How to Use a Light Therapy Box the Right Way"
 description: "Short winter days drain energy and mood. Learn how light boxes work, when to use one, what lux to look for and who should talk to a doctor first."
-category: "lifestyle"
+category: lifestyle
 tags: ["winter wellness", "light therapy", "seasonal affective disorder", "sleep", "mood", "self-care"]
-author: "luna-reyes"
+author: luna-reyes
 publishDate: 2026-12-07
-heroImage: "/images/articles/light-therapy-winter-blues-how-to-use-a-light-box.png"
-heroAlt: "Cosy winter living room with a bright light therapy lamp glowing beside a breakfast table and a window showing a grey morning"
+heroImage: "/images/articles/geminigeneratedimageuf04nvuf04nvuf04.jpg"
+heroAlt: "Winter Blues? How to Use a Light Therapy Box the Right Way"
 featured: false
 draft: false
-sources:
-  - "https://www.mayoclinic.org/tests-procedures/light-therapy/about/pac-20384604"
-  - "https://newsnetwork.mayoclinic.org/discussion/mayo-clinic-minute-light-therapy-can-help-with-seasonal-affective-disorder/"
-  - "https://newsnetwork.mayoclinic.org/discussion/mayo-clinic-q-and-a-light-therapy-for-seasonal-affective-disorder/"
 faq:
   - q: "What brightness should a light therapy box have?"
     a: "Mayo Clinic guidance points to a box that delivers about 10,000 lux at the distance you will sit. Check the product sheet for the lux figure at that distance, not just a headline number."
@@ -20,6 +16,7 @@ faq:
     a: "Mayo Clinic materials describe roughly 20 to 30 minutes, usually within the first hour after waking. Follow the instructions that come with your device and adjust only with advice from a clinician."
   - q: "Can anyone use a light therapy box?"
     a: "Not everyone. People with eye conditions such as glaucoma or cataracts, and people with bipolar disorder, should speak with a health professional before starting."
+sources: ["https://www.mayoclinic.org/tests-procedures/light-therapy/about/pac-20384604", "https://newsnetwork.mayoclinic.org/discussion/mayo-clinic-minute-light-therapy-can-help-with-seasonal-affective-disorder/", "https://newsnetwork.mayoclinic.org/discussion/mayo-clinic-q-and-a-light-therapy-for-seasonal-affective-disorder/"]
 ---
 
 By early December, many of us are leaving for work in the dark and coming home in the dark. Energy dips, mornings feel heavy and the sofa starts to look very attractive. For some people this is a mild seasonal slump. For others it is seasonal affective disorder (SAD), a form of depression that returns at the same time each year. Light therapy is one of the best-known tools for both, and it is easy to get wrong.
