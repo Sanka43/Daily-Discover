@@ -5,7 +5,7 @@ category: food
 tags: ["baking", "christmas cookies", "sugar cookies", "holiday recipes", "baking tips"]
 author: luna-reyes
 publishDate: 2026-12-07
-heroImage: "/images/articles/geminigeneratedimageg8hig8hig8hig8hi.jpg"
+heroImage: "/images/articles/geminigeneratedimagez0ksdgz0ksdgz0ks.jpg"
 heroAlt: "Overhead food photography comparing raw star and tree sugar cookie dough on a parchment-lined baking sheet alongside a rolling pin, cookie cutters, and chilled butter on the left, with a cooling rack on the right showing crisp, sharp-edged baked cookies next to puffy, spread-out cookie blobs."
 featured: false
 draft: false
