@@ -1,18 +1,14 @@
 ---
 title: "Planning a European Christmas Market Trip: Cities, Timing and Tips"
 description: "Thinking of Christmas markets in Europe? Compare Vienna, Strasbourg, Nuremberg and Tallinn, and learn when to go, what to eat and how to save."
-category: "travel"
+category: travel
 tags: ["christmas markets", "europe travel", "winter travel", "vienna", "strasbourg", "nuremberg", "tallinn"]
-author: "luna-reyes"
+author: luna-reyes
 publishDate: 2026-12-07
-heroImage: "/images/articles/european-christmas-markets-planning-guide.png"
-heroAlt: "Snowy European town square at dusk with wooden market stalls, warm string lights and a lit Christmas tree"
+heroImage: "/images/articles/geminigeneratedimagedawqgjdawqgjdawq.jpg"
+heroAlt: "Planning a European Christmas Market Trip: Cities, Timing and Tips"
 featured: false
 draft: false
-sources:
-  - "https://www.travelpirates.com/captains-log/european-christmas-market-dates-2026"
-  - "https://www.smartertravel.com/european-christmas-markets-worth-the-trip-in-december/"
-  - "https://www.mentalfloss.com/article/652171/best-christmas-markets-europe"
 faq:
   - q: "When do European Christmas markets usually open and close?"
     a: "Most open in late November and close on or around December 24. A few, such as Tallinn and Vienna's Schönbrunn market, run into early January. Dates change by year, so check each market's official site."
@@ -20,6 +16,7 @@ faq:
     a: "Weekday afternoons are quieter than weekends and evenings. Arrive before dusk to see the stalls in daylight, then stay as the lights come on."
   - q: "Do I need cash at Christmas markets?"
     a: "Many stalls accept cards, but small food and drink stands may prefer cash. Carry some euros in small notes and coins."
+sources: ["https://www.travelpirates.com/captains-log/european-christmas-market-dates-2026", "https://www.smartertravel.com/european-christmas-markets-worth-the-trip-in-december/", "https://www.mentalfloss.com/article/652171/best-christmas-markets-europe"]
 ---
 
 Few trips feel as seasonal as a walk through a European Christmas market. Wooden stalls, hot spiced drinks, hand-carved ornaments and carol music turn old town squares into winter fairs. Planning matters, though. Crowds, cold and hotel prices can catch you out. Here is a practical guide to four well-known destinations and the habits that make the trip smoother.
