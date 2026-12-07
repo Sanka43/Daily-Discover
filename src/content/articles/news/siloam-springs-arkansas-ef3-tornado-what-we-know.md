@@ -1,18 +1,14 @@
 ---
 title: "Siloam Springs Tornado: What We Know About Arkansas's EF-3 Storm"
 description: "An EF-3 tornado hit Siloam Springs, Arkansas, shortly after midnight on Dec. 6. Here are the confirmed facts on injuries, damage, the emergency response and the outlook."
-category: "news"
+category: news
 tags: ["Siloam Springs", "Arkansas tornado", "EF-3 tornado", "severe weather", "National Weather Service", "tornado outbreak", "disaster relief"]
-author: "daily-discover-staff"
+author: daily-discover-staff
 publishDate: 2026-12-07
-heroImage: "/images/articles/siloam-springs-arkansas-ef3-tornado-what-we-know.png"
-heroAlt: "Dark storm clouds and a funnel-shaped tornado over a small town street at dusk"
+heroImage: "/images/articles/geminigeneratedimage4oz7064oz7064oz7.jpg"
+heroAlt: "Siloam Springs Tornado: What We Know About Arkansas's EF-3 Storm"
 featured: false
 draft: false
-sources:
-  - "https://www.4029tv.com/article/tornado-confirmed-in-benton-county/74621972"
-  - "https://www.cbsnews.com/news/severe-weather-tornado-arkansas-louisiana-texas/"
-  - "https://weather.com/2026/12/06/storms/tornado/video/siloam-springs-arkansas-tornado-damage-walmart-search-rescue"
 faq:
   - q: "How strong was the Siloam Springs tornado?"
     a: "The National Weather Service in Tulsa found damage consistent with an EF-3 tornado. Local reporting cites estimated peak winds of 135 to 145 mph."
@@ -20,6 +16,7 @@ faq:
     a: "No deaths had been reported in the sources reviewed. Police said roughly 25 to 30 people were taken to hospitals, and Mayor Judy Nation said there was no loss of life."
   - q: "Where can displaced residents get help?"
     a: "Reporting says a Red Cross shelter and a reunification center were set up at New Life Church in Siloam Springs. Check city and Red Cross channels for updates."
+sources: ["https://www.4029tv.com/article/tornado-confirmed-in-benton-county/74621972", "https://www.cbsnews.com/news/severe-weather-tornado-arkansas-louisiana-texas/", "https://weather.com/2026/12/06/storms/tornado/video/siloam-springs-arkansas-tornado-damage-walmart-search-rescue"]
 ---
 
 A powerful tornado tore through Siloam Springs, Arkansas, shortly after midnight on Sunday, Dec. 6, 2026. It injured dozens of people, destroyed homes and businesses, and prompted a state-level emergency declaration. Numbers are still changing, so this article separates what sources agree on from what remains preliminary.
