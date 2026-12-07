@@ -1,17 +1,14 @@
 ---
 title: "Nvidia Vera Rubin NVL72: Which Clouds Are Running It, and Who Was First?"
 description: "Nvidia's Vera Rubin NVL72 racks are ramping at several clouds. Here is what is confirmed, who claims to be first, and what is still unclear."
-category: "technology-ai"
+category: technology-ai
 tags: ["Nvidia", "Vera Rubin", "AI infrastructure", "Microsoft Azure", "CoreWeave", "Google Cloud", "data centers"]
-author: "axiom-vance"
+author: axiom-vance
 publishDate: 2026-12-07
-heroImage: "/images/articles/nvidia-vera-rubin-nvl72-which-clouds-are-running-it.png"
-heroAlt: "Long rows of tall black server racks in a large AI data center with green accent lighting"
+heroImage: "/images/articles/geminigeneratedimage7p214x7p214x7p21.jpg"
+heroAlt: "Nvidia Vera Rubin NVL72: Which Clouds Are Running It, and Who Was First?"
 featured: false
 draft: false
-sources:
-  - "https://blogs.nvidia.com/blog/vera-rubin/"
-  - "https://azure.microsoft.com/en-us/blog/microsofts-strategic-ai-datacenter-planning-enables-seamless-large-scale-nvidia-rubin-deployments/"
 faq:
   - q: "What is Vera Rubin NVL72?"
     a: "It is Nvidia's rack-scale AI system built around its Vera Rubin platform, sold as a full rack rather than as individual chips."
@@ -19,6 +16,7 @@ faq:
     a: "Nvidia says racks are running at partners including CoreWeave, Google Cloud, Microsoft Azure, Oracle Cloud Infrastructure and Nebius, with production ramping."
   - q: "Who was first?"
     a: "Several providers claim a first. Microsoft says it was first hyperscale cloud to power the systems on, while Nvidia says CoreWeave was first AI cloud to bring up and validate them."
+sources: ["https://blogs.nvidia.com/blog/vera-rubin/", "https://azure.microsoft.com/en-us/blog/microsofts-strategic-ai-datacenter-planning-enables-seamless-large-scale-nvidia-rubin-deployments/"]
 ---
 
 Every new generation of AI hardware comes with a race to be first. Vera Rubin is no exception. Nvidia's latest rack-scale platform is now spreading through the big cloud providers, and each of them has a slightly different claim about its place in line. Sorting out what is actually confirmed helps explain where AI computing capacity is heading.
