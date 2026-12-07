@@ -1,20 +1,14 @@
 ---
 title: "8 Time-Bending Facts That Make History Feel Totally Different"
 description: "Oxford is older than the Aztec Empire, a day on Venus outlasts its year, and honey can last for millennia. Eight true facts that warp your sense of time."
-category: "amazing-facts"
+category: amazing-facts
 tags: ["amazing facts", "history", "space", "science", "trivia"]
-author: "spark-ellis"
+author: spark-ellis
 publishDate: 2026-12-07
-heroImage: "/images/articles/time-bending-facts-history.png"
-heroAlt: "Illustration of a clay honey jar, a clock, a small tower model and the planet Venus on a deep blue background"
+heroImage: "/images/articles/geminigeneratedimagerilxnhrilxnhrilx.jpg"
+heroAlt: "A four-panel infographic illustrating surprising historical and scientific facts. Panel 1 compares Oxford University (1096) to the Aztec Empire (1325). Panel 2 shows Venus rotating slower than it orbits. Panel 3 illustrates sharks existing before trees. Panel 4 displays ancient Egyptian honey. Text labels are clear in each section."
 featured: false
 draft: false
-sources:
-  - "https://science.nasa.gov/venus/"
-  - "https://www.ox.ac.uk/about/organisation/history"
-  - "https://www.toureiffel.paris/en/the-monument/key-figures"
-  - "https://www.nationalgeographic.com/history/article/131219-honey-ancient-egypt-tombs-food-archaeology"
-  - "https://www.smithsonianmag.com/science-nature/sharks-are-older-than-trees-180970920/"
 faq:
   - q: "Is Oxford University really older than the Aztec Empire?"
     a: "Yes. The University of Oxford says teaching existed there in some form by 1096. The Aztec city of Tenochtitlan is traditionally dated to 1325."
@@ -22,6 +16,7 @@ faq:
     a: "Honey keeps unusually well because it is low in water and acidic, but nobody should eat a sample found in an archaeological site. Treat the claim as a fact about chemistry, not a snack suggestion."
   - q: "Does the Eiffel Tower really get taller in summer?"
     a: "Yes. The tower's operators say heat expands the iron, so the structure can grow by up to about 15 centimetres on a hot day."
+sources: ["https://science.nasa.gov/venus/", "https://www.ox.ac.uk/about/organisation/history", "https://www.toureiffel.paris/en/the-monument/key-figures", "https://www.nationalgeographic.com/history/article/131219-honey-ancient-egypt-tombs-food-archaeology", "https://www.smithsonianmag.com/science-nature/sharks-are-older-than-trees-180970920/"]
 ---
 
 Our sense of "long ago" is shaky. We file everything old into one big drawer labelled the past, and the drawer hides some odd overlaps. These eight facts pull the timeline apart and show how strange the real order of events can be.
