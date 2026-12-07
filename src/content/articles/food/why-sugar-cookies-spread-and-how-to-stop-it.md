@@ -1,18 +1,14 @@
 ---
 title: "Why Your Holiday Sugar Cookies Spread and How to Stop It"
 description: "Cookie shapes melting into blobs? Learn how butter temperature, chilling, sugar and oven heat affect spread, with simple fixes for crisp holiday cutouts."
-category: "food"
+category: food
 tags: ["baking", "christmas cookies", "sugar cookies", "holiday recipes", "baking tips"]
-author: "luna-reyes"
+author: luna-reyes
 publishDate: 2026-12-07
-heroImage: "/images/articles/why-sugar-cookies-spread-and-how-to-stop-it.png"
-heroAlt: "Tray of sharp-edged star and tree shaped sugar cookies cooling on a wooden counter with flour and cookie cutters nearby"
+heroImage: "/images/articles/geminigeneratedimageg8hig8hig8hig8hi.jpg"
+heroAlt: "Overhead food photography comparing raw star and tree sugar cookie dough on a parchment-lined baking sheet alongside a rolling pin, cookie cutters, and chilled butter on the left, with a cooling rack on the right showing crisp, sharp-edged baked cookies next to puffy, spread-out cookie blobs."
 featured: false
 draft: false
-sources:
-  - "https://www.kingarthurbaking.com/blog/2023/12/19/why-are-my-cookies-spreading"
-  - "https://www.kingarthurbaking.com/blog/2025/06/10/cold-butter-cookies"
-  - "https://www.kingarthurbaking.com/blog/2026/12/03/reverse-cream-cookies"
 faq:
   - q: "How long should I chill sugar cookie dough?"
     a: "King Arthur's recent guidance suggests anywhere from four to 24 hours for sugar cookie dough. Other bakers say at least 30 minutes helps firm the fat, so longer is better when you have time."
@@ -20,6 +16,7 @@ faq:
     a: "Other factors can still cause it: butter that was too warm to begin with, too much sugar, a warm baking sheet or an oven that is not fully preheated."
   - q: "Can I freeze cut-out cookies before baking?"
     a: "Yes. Cutting shapes, then chilling or freezing them on a tray before baking helps them hold their edges. Bake from cold and add a minute or two if needed."
+sources: ["https://www.kingarthurbaking.com/blog/2023/12/19/why-are-my-cookies-spreading", "https://www.kingarthurbaking.com/blog/2025/06/10/cold-butter-cookies", "https://www.kingarthurbaking.com/blog/2026/12/03/reverse-cream-cookies"]
 ---
 
 You roll out the dough, cut neat stars and trees, and slide the tray into the oven. Ten minutes later the points have melted and every shape looks like a puffy blob. Spreading is the most common complaint about holiday cut-out cookies, and the causes are mostly simple. Here is what is going on and how to fix it.
