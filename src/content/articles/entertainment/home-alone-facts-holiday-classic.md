@@ -1,18 +1,14 @@
 ---
 title: "Home Alone Facts: How a Comedy Became a Christmas Tradition"
 description: "From John Hughes's script to a famous Chicago-area house, here are verified facts about Home Alone and why it still fills holiday watchlists."
-category: "entertainment"
+category: entertainment
 tags: ["Home Alone", "christmas movies", "John Hughes", "movie trivia", "holiday"]
-author: "spark-ellis"
+author: spark-ellis
 publishDate: 2026-12-07
-heroImage: "/images/articles/home-alone-facts-holiday-classic.png"
-heroAlt: "Snowy brick suburban house at night with Christmas lights and a sled on the porch"
+heroImage: "/images/articles/geminigeneratedimagez1m22rz1m22rz1m2.jpg"
+heroAlt: "Editorial illustration of the movie Home Alone showing a young boy in a red holiday sweater holding house blueprints inside a decorated living room with paint cans, ornaments, and booby traps, while two burglars peer through a snowy window outside at night."
 featured: false
 draft: false
-sources:
-  - "https://www.boxofficemojo.com/title/tt0099785/"
-  - "https://www.imdb.com/title/tt0099785/trivia/"
-  - "https://en.wikipedia.org/wiki/Home_Alone"
 faq:
   - q: "Who wrote and directed Home Alone?"
     a: "John Hughes wrote and produced the film. Chris Columbus directed it. It was released in November 1990."
@@ -20,6 +16,7 @@ faq:
     a: "The McCallister house is a real home in Winnetka, Illinois, a suburb north of Chicago."
   - q: "Is Angels with Filthy Souls a real movie?"
     a: "No. It is a fictional gangster film made for Home Alone, inspired by classic Hollywood crime pictures such as Angels with Dirty Faces."
+sources: ["https://www.boxofficemojo.com/title/tt0099785/", "https://www.imdb.com/title/tt0099785/trivia/", "https://en.wikipedia.org/wiki/Home_Alone"]
 ---
 
 Every December, a boy with an aftershave-slapped face and a house full of booby traps returns to screens. Home Alone arrived in November 1990 and never really left. Here is a look at how it was made and why it stuck.
