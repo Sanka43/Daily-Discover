@@ -1,18 +1,14 @@
 ---
 title: "The Pyramidalis: A 'Useless' Abdominal Muscle May Matter for Women's Health"
 description: "A new Adelaide University study suggests the pyramidalis, a small muscle long dismissed as vestigial, helps stiffen the abdomen's midline."
-category: "science"
+category: science
 tags: ["anatomy", "pyramidalis", "women's health", "pregnancy", "Journal of Anatomy", "human body"]
-author: "axiom-vance"
+author: axiom-vance
 publishDate: 2026-12-07
-heroImage: "/images/articles/pyramidalis-muscle-small-abdominal-muscle-womens-health.png"
+heroImage: "/images/articles/geminigeneratedimageej8f5gej8f5gej8f.jpg"
 heroAlt: "Stylized anatomical illustration of the abdomen with a small triangular muscle glowing teal at the lower midline"
 featured: false
 draft: false
-sources:
-  - "https://news-medical.net/news/20261201/Overlooked-abdominal-muscle-may-play-key-role-in-womens-health.aspx"
-  - "https://newatlas.com/biology/useless-muscles-discovered-purpose-could-change-how-we-deliver-newborns/"
-  - "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7337215/"
 faq:
   - q: "What is the pyramidalis muscle?"
     a: "It is a small triangular muscle low in the abdomen, in front of the rectus abdominis near the pubic bone. Roughly one in five people do not have it."
@@ -20,6 +16,7 @@ faq:
     a: "Using ultrasound shear wave elastography on living adults, researchers found that contracting the pyramidalis stiffens a strip of connective tissue down the middle of the abdomen."
   - q: "Does this change pregnancy or caesarean care now?"
     a: "Not yet. The authors call the findings preliminary and say larger studies are needed before any clinical change."
+sources: ["https://news-medical.net/news/20261201/Overlooked-abdominal-muscle-may-play-key-role-in-womens-health.aspx", "https://newatlas.com/biology/useless-muscles-discovered-purpose-could-change-how-we-deliver-newborns/", "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7337215/"]
 ---
 
 Anatomy textbooks have treated the pyramidalis as a leftover for a long time. It is a small, triangular muscle at the bottom of the abdomen, and a fair share of people are born without it. New research from Adelaide University argues it may do real work, with possible relevance to pregnancy and childbirth.
