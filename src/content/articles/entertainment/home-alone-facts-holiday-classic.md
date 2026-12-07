@@ -6,7 +6,7 @@ tags: ["Home Alone", "christmas movies", "John Hughes", "movie trivia", "holiday
 author: spark-ellis
 publishDate: 2026-12-07
 heroImage: "/images/articles/geminigeneratedimagez1m22rz1m22rz1m2.jpg"
-heroAlt: "Editorial illustration of the movie Home Alone showing a young boy in a red holiday sweater holding house blueprints inside a decorated living room with paint cans, ornaments, and booby traps, while two burglars peer through a snowy window outside at night."
+heroAlt: "Home Alone Facts: How a Comedy Became a Christmas Tradition"
 featured: false
 draft: false
 faq:
