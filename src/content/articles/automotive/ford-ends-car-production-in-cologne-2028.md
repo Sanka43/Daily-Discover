@@ -1,18 +1,14 @@
 ---
 title: "Ford to End Car Production in Cologne by 2028: What It Means for Europe's EV Push"
 description: "Ford will stop building cars at its Cologne plant in June 2028, ending the Explorer and Capri EVs there. Here is what was announced and why."
-category: "automotive"
+category: automotive
 tags: ["Ford", "Cologne", "electric vehicles", "Europe", "Chinese carmakers", "Explorer EV"]
-author: "axiom-vance"
+author: axiom-vance
 publishDate: 2026-12-07
-heroImage: "/images/articles/ford-ends-car-production-in-cologne-2028.png"
-heroAlt: "Empty car assembly hall at dusk with unfinished electric car bodies under cool blue lights"
+heroImage: "/images/articles/geminigeneratedimager4ha7cr4ha7cr4ha.jpg"
+heroAlt: "An editorial photograph capturing the Ford Cologne plant at sunset. In the foreground, a blue Ford Explorer EV and a red Ford Capri EV are parked. A large banner on the fence reads, \"FORD COLOGNE: ENDE DER FAHRZEUGPRODUKTION 2028\" and \"LEGACY OF MANUFACTURING SINCE 1931. EVOLVING TO PARTS PRODUCTION & DEVELOPMENT.\" The historic brick factory buildings and the main Ford sign are in the background. A few workers are walking nearby."
 featured: false
 draft: false
-sources:
-  - "https://electrek.co/2026/12/01/ford-scraps-explorer-ev-ends-nearly-100-years-car-production-germany"
-  - "https://www.autoexpress.co.uk/news/371042/ford-capri-and-explorer-evs-get-early-axe-factory-close"
-  - "https://www.autoevolution.com/news/ford-s-european-retreat-continues-with-cologne-factory-production-ending-by-mid-2028-279274.html"
 faq:
   - q: "When will Ford stop building cars in Cologne?"
     a: "Ford says vehicle assembly at the Cologne plant will end in June 2028. The site will keep making parts and components after that date."
@@ -20,6 +16,7 @@ faq:
     a: "The Explorer and Capri electric SUVs, both built in Cologne, will end production with the plant's vehicle line. Reports say it is unclear whether either will be built elsewhere."
   - q: "Is Ford leaving Europe?"
     a: "No. Ford still builds cars in Valencia, Spain and Craiova, Romania, and has said it plans new passenger vehicles for Europe, including models with Renault and Geely."
+sources: ["https://electrek.co/2026/12/01/ford-scraps-explorer-ev-ends-nearly-100-years-car-production-germany", "https://www.autoexpress.co.uk/news/371042/ford-capri-and-explorer-evs-get-early-axe-factory-close", "https://www.autoevolution.com/news/ford-s-european-retreat-continues-with-cologne-factory-production-ending-by-mid-2028-279274.html"]
 ---
 
 On December 1, Ford told the world it will stop building vehicles at its Cologne plant in mid-2028. The factory has made cars since 1931. For a company with roots in Germany that run back almost a century, it is a heavy decision, and it says a lot about how hard Europe's car market has become.
