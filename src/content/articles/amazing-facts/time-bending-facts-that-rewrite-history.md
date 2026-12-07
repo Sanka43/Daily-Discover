@@ -5,7 +5,7 @@ category: amazing-facts
 tags: ["amazing facts", "history", "space", "science", "trivia"]
 author: spark-ellis
 publishDate: 2026-12-07
-heroImage: "/images/articles/geminigeneratedimagerilxnhrilxnhrilx.jpg"
+heroImage: "/images/articles/geminigeneratedimagedx027xdx027xdx02.jpg"
 heroAlt: "A four-panel infographic illustrating surprising historical and scientific facts. Panel 1 compares Oxford University (1096) to the Aztec Empire (1325). Panel 2 shows Venus rotating slower than it orbits. Panel 3 illustrates sharks existing before trees. Panel 4 displays ancient Egyptian honey. Text labels are clear in each section."
 featured: false
 draft: false
