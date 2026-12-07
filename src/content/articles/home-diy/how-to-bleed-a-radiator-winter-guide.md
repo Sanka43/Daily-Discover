@@ -1,18 +1,14 @@
 ---
 title: "How to Bleed a Radiator: A Safe Step-by-Step Winter Guide"
 description: "Cold spots at the top of your radiator? Bleeding releases trapped air. Follow this safe, step-by-step guide, with tools, pressure checks and common mistakes."
-category: "home-diy"
+category: home-diy
 tags: ["radiator", "heating", "winter home", "diy repair", "energy saving", "maintenance"]
-author: "luna-reyes"
+author: luna-reyes
 publishDate: 2026-12-07
-heroImage: "/images/articles/how-to-bleed-a-radiator-winter-guide.png"
-heroAlt: "White panel radiator with a brass bleed key and a folded towel beside it, in a bright room with a winter window"
+heroImage: "/images/articles/geminigeneratedimagef00nvtf00nvtf00n.jpg"
+heroAlt: "How to Bleed a Radiator: A Safe Step-by-Step Winter Guide"
 featured: false
 draft: false
-sources:
-  - "https://www.which.co.uk/reviews/boilers/article/boiler-maintenance/how-to-bleed-your-radiators-aqa4I6N1JF5T"
-  - "https://britishgas.co.uk/heating/guides/how-to-bleed-a-radiator.html"
-  - "https://www.viessmann.co.uk/heating-advice/how-to-bleed-a-radiator"
 faq:
   - q: "How do I know a radiator needs bleeding?"
     a: "A common sign is a radiator that is warm at the bottom but cold at the top. You may also hear gurgling. Trapped air is blocking hot water from filling the panel."
@@ -20,6 +16,7 @@ faq:
     a: "Yes. Guides from Which? and British Gas advise turning the heating off and letting radiators cool, to avoid hot water escaping and burning you."
   - q: "What if the radiator still has cold spots after bleeding?"
     a: "Cold patches at the bottom or middle can point to sludge or a blockage rather than air. A heating engineer can advise on a system flush."
+sources: ["https://www.which.co.uk/reviews/boilers/article/boiler-maintenance/how-to-bleed-your-radiators-aqa4I6N1JF5T", "https://britishgas.co.uk/heating/guides/how-to-bleed-a-radiator.html", "https://www.viessmann.co.uk/heating-advice/how-to-bleed-a-radiator"]
 ---
 
 When the first hard frost arrives, the last thing you want is a radiator that stays cold at the top. That cold patch usually means air is trapped inside, pushing out the hot water. The fix is called bleeding, and it takes about ten minutes per radiator with a cheap tool. This guide walks through it safely.
