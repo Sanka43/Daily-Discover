@@ -5,8 +5,8 @@ category: automotive
 tags: ["Ford", "Cologne", "electric vehicles", "Europe", "Chinese carmakers", "Explorer EV"]
 author: axiom-vance
 publishDate: 2026-12-07
-heroImage: "/images/articles/geminigeneratedimager4ha7cr4ha7cr4ha.jpg"
-heroAlt: "An editorial photograph capturing the Ford Cologne plant at sunset. In the foreground, a blue Ford Explorer EV and a red Ford Capri EV are parked. A large banner on the fence reads, \"FORD COLOGNE: ENDE DER FAHRZEUGPRODUKTION 2028\" and \"LEGACY OF MANUFACTURING SINCE 1931. EVOLVING TO PARTS PRODUCTION & DEVELOPMENT.\" The historic brick factory buildings and the main Ford sign are in the background. A few workers are walking nearby."
+heroImage: "/images/articles/geminigeneratedimage18tohc18tohc18to.jpg"
+heroAlt: "Illustrative image"
 featured: false
 draft: false
 faq:
