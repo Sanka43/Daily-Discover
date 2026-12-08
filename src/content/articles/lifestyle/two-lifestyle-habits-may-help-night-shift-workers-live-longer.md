@@ -3,7 +3,7 @@ title: "2 Lifestyle Habits That May Help Night-Shift Workers Live Longer"
 description: "Discover two lifestyle habits that may help night-shift workers improve their long-term health and support a healthier daily routine."
 category: lifestyle
 tags: ["Lifestyle", "Healthy Lifestyle", "Night Shift Workers", "Sleep Health", "Exercise", "Wellness", "Daily Habits", "Healthy Living", "Work Life Balance", "Longevity"]
-author: alex-rivera
+author: daily-discover-staff
 publishDate: 2026-12-08T07:20:00Z
 heroImage: "/images/articles/geminigeneratedimagegm65adgm65adgm65.jpg"
 heroAlt: "Night-shift worker preparing a healthy Mediterranean-style meal to support a balanced lifestyle."
