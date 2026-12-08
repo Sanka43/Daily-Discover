@@ -3,7 +3,7 @@ title: "Exuma, Bahamas: Why This Island Paradise Is Trending in 2026"
 description: "Discover why Exuma in the Bahamas is trending in 2026, with turquoise waters, swimming pigs, stunning beaches and unforgettable island adventures."
 category: travel
 tags: ["Exuma Bahamas", "Bahamas Travel", "Trending Travel Destinations", "Caribbean Islands", "Tropical Beaches", "Swimming Pigs", "Island Holidays", "Luxury Travel", "Travel Guide", "Best Places to Visit"]
-author: alex-rivera
+author: daily-discover-staff
 publishDate: 2026-12-08T07:53:00Z
 heroImage: "/images/articles/geminigeneratedimagefsoyr7fsoyr7fsoy.jpg"
 heroAlt: "Aerial view of Exuma, Bahamas, featuring turquoise Caribbean waters, white sandy beaches and beautiful tropical islands."
