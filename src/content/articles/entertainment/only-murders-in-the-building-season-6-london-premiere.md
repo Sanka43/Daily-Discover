@@ -6,9 +6,9 @@ tags: ["TV Shows", "Only Murders in the Building", "Selena Gomez", "Steve Martin
 author: alex-rivera
 publishDate: 2026-12-08T09:09:00Z
 heroImage: "/images/articles/geminigeneratedimageoupv5youpv5youpv.jpg"
-heroAlt: "Three mystery investigators exploring a foggy London street in a cinematic murder mystery setting."
+heroAlt: "Illustrative image"
 featured: false
-draft: true
+draft: false
 ---
 
 # Only Murders in the Building Season 6 Takes Selena Gomez and Steve Martin to London
