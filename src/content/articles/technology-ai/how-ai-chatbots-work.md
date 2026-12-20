@@ -1,17 +1,15 @@
-﻿---
+---
 title: "How AI Chatbots Actually Work: From Tokens to Answers"
 description: "A plain-English look inside large language models: tokens, attention, training and retrieval, and why chatbots sometimes sound sure while being wrong."
-category: "technology-ai"
+category: technology-ai
 tags: ["artificial intelligence", "large language models", "transformers", "chatbots", "machine learning"]
-author: "axiom-vance"
+author: axiom-vance
 publishDate: 2026-12-04
 heroImage: "/images/articles/how-ai-chatbots-work.jpg"
 heroAlt: "Abstract glowing network of connected nodes representing a neural network processing text"
-featured: true
+featured: false
 draft: false
-sources:
-  - "https://arxiv.org/abs/1706.03762"
-  - "https://arxiv.org/abs/2005.11401"
+sources: ["https://arxiv.org/abs/1706.03762", "https://arxiv.org/abs/2005.11401"]
 ---
 
 You type a question, and a few seconds later a fluent paragraph appears. It feels like conversation, but nothing in the machine is "thinking" the way you do. Understanding what really happens between your question and the reply makes you a better user of these tools, and a harder person to fool.
