@@ -7,7 +7,7 @@ author: alex-rivera
 publishDate: 2026-12-04
 heroImage: "/images/articles/ed0118f7971354be049ee75da81fd8221.jpg"
 heroAlt: "A vintage 1939 letter beside a modest home kitchen blueprint on a sunlit wooden desk, representing Warren Buffett's family money philosophy"
-featured: true
+featured: false
 draft: false
 faq:
   - q: "Did Warren Buffett really refuse to lend his daughter $41,000?"
