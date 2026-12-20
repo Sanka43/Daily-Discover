@@ -7,7 +7,7 @@ author: alex-rivera
 publishDate: 2026-12-08T06:56:00Z
 heroImage: "/images/articles/untitled-design-1.jpg"
 heroAlt: "Brooklyn subway station platform in New York City following the fatal attack on chef Jacky Liang."
-featured: true
+featured: false
 draft: false
 ---
 
